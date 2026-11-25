@@ -56,6 +56,7 @@ export const FONT = "'Montserrat', system-ui, -apple-system, sans-serif";
 
 export type PageKey =
   | "home"
+  | "app"
   | "iq"
   | "programs"
   | "pricing"
@@ -76,13 +77,24 @@ export type PageKey =
   | "contact"
   | "privacy"
   | "terms"
-  | "refund";
+  | "refund"
+  | "forClinics"
+  | "forHospitals"
+  | "forTourism"
+  | "framework"
+  | "theGap"
+  | "pilot"
+  | "pilotApply"
+  | "book"
+  | "forProfessionals"
+  | "dataConsent";
 
 export const PAGE_PATHS: Record<PageKey, string> = {
   home: "/",
+  app: "/app",
   iq: "/iq-framework",
-  programs: "/programs",
-  pricing: "/pricing",
+  programs: "/app/programs",
+  pricing: "/app/pricing",
   coaching: "/coaching",
   coaches: "/coaches",
   shop: "/shop",
@@ -96,12 +108,52 @@ export const PAGE_PATHS: Record<PageKey, string> = {
   about: "/about",
   hooms: "/about/hooms",
   hooman: "/hooman",
-  results: "/results",
+  results: "/app/results",
   contact: "/contact",
   privacy: "/privacy",
   terms: "/terms",
   refund: "/refund",
+  forClinics: "/for-clinics",
+  forHospitals: "/for-hospitals",
+  forTourism: "/for-medical-tourism",
+  framework: "/framework",
+  theGap: "/the-gap",
+  pilot: "/pilot",
+  pilotApply: "/pilot/apply",
+  book: "/book",
+  forProfessionals: "/for-professionals",
+  dataConsent: "/data-and-consent",
 };
+
+/** Old consumer URLs that must keep working. Query strings are preserved by the caller. */
+export const CONSUMER_REDIRECTS: Record<string, string> = {
+  "/programs": "/app/programs",
+  "/pricing": "/app/pricing",
+  "/results": "/app/results",
+};
+
+const B2B_PREFIXES = [
+  "/for-clinics",
+  "/for-hospitals",
+  "/for-medical-tourism",
+  "/framework",
+  "/the-gap",
+  "/pilot",
+  "/book",
+  "/for-professionals",
+  "/data-and-consent",
+];
+
+export function isB2bPath(pathname: string) {
+  return B2B_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+/** Consumer promo stays on the current homepage until that route is rewritten. */
+export function showConsumerPromo(pathname: string) {
+  return !isB2bPath(pathname);
+}
 
 export const PATH_TO_PAGE: Record<string, PageKey> = Object.fromEntries(
   Object.entries(PAGE_PATHS).map(([k, v]) => [v, k as PageKey]),

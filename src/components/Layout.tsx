@@ -1,40 +1,211 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { MEMBERSHIP_CTAS } from "../lib/membershipCtas";
 import { getChallengeFromPath } from "../lib/challenges";
-import { C, PAGE_PATHS, PATH_TO_PAGE, RADIUS, SHADOW, isPrivateCoachingPath, type PageKey } from "../lib/tokens";
+import { C, PAGE_PATHS, RADIUS, SHADOW, isPrivateCoachingPath, showConsumerPromo, type PageKey } from "../lib/tokens";
 import { CTA } from "./ui";
 
-const LINKS: { k: PageKey | "about-menu"; l: string }[] = [
-  { k: "iq", l: "IQ Framework" },
-  { k: "programs", l: "Programs" },
-  { k: "pricing", l: "Pricing" },
-  { k: "coaching", l: "Coaching" },
-  { k: "shop", l: "Shop" },
-  { k: "blog", l: "Blog" },
-  { k: "about-menu", l: "About" },
-  { k: "contact", l: "Contact" },
+const FOR_LINKS = [
+  { to: PAGE_PATHS.forClinics, l: "Longevity clinics" },
+  { to: PAGE_PATHS.forHospitals, l: "Hospitals" },
+  { to: PAGE_PATHS.forTourism, l: "Medical tourism" },
+];
+
+const PRIMARY_LINKS = [
+  { to: PAGE_PATHS.framework, l: "Framework" },
+  { to: PAGE_PATHS.theGap, l: "The Gap" },
+  { to: PAGE_PATHS.pilot, l: "Pilot" },
 ];
 
 const ABOUT_LINKS = [
-  { to: "/about", l: "About Ana", page: "about" as const },
-  { to: "/about/hooms", l: "About Hooms", page: "hooms" as const },
-  { to: "/results", l: "Results", page: "results" as const },
+  { to: PAGE_PATHS.about, l: "About Ana" },
+  { to: PAGE_PATHS.hooms, l: "About Hooms" },
 ];
+
+function linkIsActive(pathname: string, to: string) {
+  if (to === PAGE_PATHS.pilot) {
+    return pathname === to || pathname.startsWith(`${to}/`);
+  }
+  return pathname === to;
+}
+
+function NavMenu({
+  id,
+  label,
+  active,
+  open,
+  onToggle,
+  items,
+  pathname,
+  linkStyle,
+}: {
+  id: string;
+  label: string;
+  active: boolean;
+  open: boolean;
+  onToggle: () => void;
+  items: { to: string; l: string }[];
+  pathname: string;
+  linkStyle: (active: boolean) => CSSProperties;
+}) {
+  return (
+    <div data-nav-menu={id} style={{ position: "relative" }}>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggle();
+        }}
+        style={{
+          ...linkStyle(active),
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+        }}
+        aria-expanded={open}
+        aria-haspopup="menu"
+      >
+        {label}
+        <span style={{ fontSize: 10, opacity: 0.8 }}>▾</span>
+      </button>
+      {open && (
+        <div
+          role="menu"
+          style={{
+            position: "absolute",
+            top: "calc(100% + 14px)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            minWidth: 200,
+            background: C.white,
+            border: `1px solid ${C.border}`,
+            borderRadius: RADIUS.md,
+            boxShadow: SHADOW.nav,
+            padding: "8px 0",
+            zIndex: 120,
+          }}
+        >
+          {items.map((item) => {
+            const itemActive = linkIsActive(pathname, item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                role="menuitem"
+                style={{
+                  display: "block",
+                  padding: "10px 16px",
+                  color: itemActive ? C.purple : C.navy,
+                  textDecoration: "none",
+                  fontSize: 14,
+                  fontWeight: itemActive ? 600 : 500,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {item.l}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MobileMenu({
+  label,
+  active,
+  open,
+  onToggle,
+  items,
+  pathname,
+}: {
+  label: string;
+  active: boolean;
+  open: boolean;
+  onToggle: () => void;
+  items: { to: string; l: string }[];
+  pathname: string;
+}) {
+  return (
+    <div data-nav-menu={label} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggle();
+        }}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          width: "100%",
+          gap: 8,
+          color: active ? C.purple : C.navy,
+          fontSize: 16,
+          fontWeight: active ? 700 : 500,
+          background: "none",
+          border: "none",
+          padding: "12px 0",
+          minHeight: 44,
+          fontFamily: "inherit",
+          cursor: "pointer",
+          textAlign: "left",
+        }}
+      >
+        {label}
+        <span
+          aria-hidden
+          style={{
+            fontSize: 12,
+            opacity: 0.75,
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform 0.2s ease",
+            lineHeight: 1,
+          }}
+        >
+          ▾
+        </span>
+      </button>
+      {open &&
+        items.map((item) => {
+          const itemActive = linkIsActive(pathname, item.to);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              style={{
+                color: itemActive ? C.purple : C.navy,
+                textDecoration: "none",
+                fontSize: 15,
+                fontWeight: itemActive ? 700 : 500,
+                padding: "10px 0 10px 12px",
+                minHeight: 44,
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              {item.l}
+            </Link>
+          );
+        })}
+    </div>
+  );
+}
+
+type OpenMenu = "for" | "about" | null;
 
 export function Nav() {
   const location = useLocation();
-  const page =
-    location.pathname === PAGE_PATHS.blog ||
-    location.pathname.startsWith(`${PAGE_PATHS.blog}/`)
-      ? "blog"
-      : (PATH_TO_PAGE[location.pathname] ?? "home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
-  const aboutDesktopRef = useRef<HTMLDivElement>(null);
-  const aboutMobileRef = useRef<HTMLDivElement>(null);
-  const aboutActive =
-    page === "about" || page === "hooms" || page === "results";
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
+  const forActive = FOR_LINKS.some((item) =>
+    linkIsActive(location.pathname, item.to),
+  );
+  const aboutActive = ABOUT_LINKS.some((item) =>
+    linkIsActive(location.pathname, item.to),
+  );
   const isPartnerFunnel =
     location.pathname === "/founding-50" ||
     location.pathname === PAGE_PATHS.coaches;
@@ -46,7 +217,7 @@ export function Nav() {
 
   useEffect(() => {
     setMenuOpen(false);
-    setAboutOpen(false);
+    setOpenMenu(null);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -55,17 +226,15 @@ export function Nav() {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (!aboutOpen) return;
+    if (!openMenu) return;
     const onDoc = (e: MouseEvent) => {
-      const target = e.target as Node;
-      const inDesktop = aboutDesktopRef.current?.contains(target);
-      const inMobile = aboutMobileRef.current?.contains(target);
-      if (!inDesktop && !inMobile) setAboutOpen(false);
+      const target = e.target as Element | null;
+      if (target?.closest?.("[data-nav-menu]")) return;
+      setOpenMenu(null);
     };
-    // Use click (not mousedown) so menu links can navigate before the menu closes
     document.addEventListener("click", onDoc);
     return () => document.removeEventListener("click", onDoc);
-  }, [aboutOpen]);
+  }, [openMenu]);
 
   // Sticky nav sits above the hero in document flow (not overlaid), so always
   // use solid treatment — transparent + white logo reads as a blank white bar.
@@ -88,7 +257,10 @@ export function Nav() {
 
   return (
     <>
-      {!isPartnerFunnel && !isDarkCampaign && !isHoomanLanding && (
+      {showConsumerPromo(location.pathname) &&
+        !isPartnerFunnel &&
+        !isDarkCampaign &&
+        !isHoomanLanding && (
         <Link
           to={PAGE_PATHS.pricing}
           className="promo-banner"
@@ -183,85 +355,47 @@ export function Nav() {
         <div
           className="nav-desktop"
           style={{
-            gap: 28,
+            gap: 18,
             alignItems: "center",
             display: isDarkCampaign || isHoomanLanding ? "none" : undefined,
           }}
         >
-          {LINKS.map(({ k, l }) =>
-            k === "about-menu" ? (
-              <div
-                key={k}
-                ref={aboutDesktopRef}
-                style={{ position: "relative" }}
-              >
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setAboutOpen((o) => !o);
-                  }}
-                  style={{
-                    ...linkStyle(aboutActive),
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                  }}
-                  aria-expanded={aboutOpen}
-                  aria-haspopup="menu"
-                >
-                  {l}
-                  <span style={{ fontSize: 10, opacity: 0.8 }}>▾</span>
-                </button>
-                {aboutOpen && (
-                  <div
-                    role="menu"
-                    style={{
-                      position: "absolute",
-                      top: "calc(100% + 14px)",
-                      left: "50%",
-                      transform: "translateX(-50%)",
-                      minWidth: 170,
-                      background: C.white,
-                      border: `1px solid ${C.border}`,
-                      borderRadius: RADIUS.md,
-                      boxShadow: SHADOW.nav,
-                      padding: "8px 0",
-                      zIndex: 120,
-                    }}
-                  >
-                    {ABOUT_LINKS.map((item) => (
-                      <Link
-                        key={item.to}
-                        to={item.to}
-                        role="menuitem"
-                        style={{
-                          display: "block",
-                          padding: "10px 16px",
-                          color: page === item.page ? C.purple : C.navy,
-                          textDecoration: "none",
-                          fontSize: 14,
-                          fontWeight: page === item.page ? 600 : 500,
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {item.l}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link key={k} to={PAGE_PATHS[k]} style={linkStyle(page === k)}>
-                {l}
-              </Link>
-            ),
-          )}
-          <CTA
-            to={PAGE_PATHS.pricing}
-            style={{ padding: "9px 22px", fontSize: 13 }}
-          >
-            {MEMBERSHIP_CTAS.nav}
+          <NavMenu
+            id="for"
+            label="For"
+            active={forActive}
+            open={openMenu === "for"}
+            onToggle={() => setOpenMenu((m) => (m === "for" ? null : "for"))}
+            items={FOR_LINKS}
+            pathname={location.pathname}
+            linkStyle={linkStyle}
+          />
+          {PRIMARY_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              style={linkStyle(linkIsActive(location.pathname, item.to))}
+            >
+              {item.l}
+            </Link>
+          ))}
+          <NavMenu
+            id="about"
+            label="About"
+            active={aboutActive}
+            open={openMenu === "about"}
+            onToggle={() =>
+              setOpenMenu((m) => (m === "about" ? null : "about"))
+            }
+            items={ABOUT_LINKS}
+            pathname={location.pathname}
+            linkStyle={linkStyle}
+          />
+          <Link to={PAGE_PATHS.app} className="nav-app-link">
+            activeX app
+          </Link>
+          <CTA to={PAGE_PATHS.book} style={{ padding: "9px 22px", fontSize: 13 }}>
+            Book a call
           </CTA>
         </div>
 
@@ -273,7 +407,7 @@ export function Nav() {
           aria-expanded={menuOpen}
           onClick={() =>
             setMenuOpen((o) => {
-              setAboutOpen(false);
+              setOpenMenu(null);
               return !o;
             })
           }
@@ -337,91 +471,52 @@ export function Nav() {
             gap: 16,
           }}
         >
-          {LINKS.map(({ k, l }) =>
-            k === "about-menu" ? (
-              <div
-                key={k}
-                ref={aboutMobileRef}
-                style={{ display: "flex", flexDirection: "column", gap: 10 }}
-              >
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setAboutOpen((o) => !o);
-                  }}
-                  aria-expanded={aboutOpen}
-                  aria-haspopup="menu"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    width: "100%",
-                    gap: 8,
-                    color: aboutActive ? C.purple : C.navy,
-                    fontSize: 16,
-                    fontWeight: aboutActive ? 700 : 500,
-                    background: "none",
-                    border: "none",
-                    padding: "12px 0",
-                    minHeight: 44,
-                    fontFamily: "inherit",
-                    cursor: "pointer",
-                    textAlign: "left",
-                  }}
-                >
-                  {l}
-                  <span
-                    aria-hidden
-                    style={{
-                      fontSize: 12,
-                      opacity: 0.75,
-                      transform: aboutOpen ? "rotate(180deg)" : "none",
-                      transition: "transform 0.2s ease",
-                      lineHeight: 1,
-                    }}
-                  >
-                    ▾
-                  </span>
-                </button>
-                {aboutOpen &&
-                  ABOUT_LINKS.map((item) => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      style={{
-                        color: page === item.page ? C.purple : C.navy,
-                        textDecoration: "none",
-                        fontSize: 15,
-                        fontWeight: page === item.page ? 700 : 500,
-                        padding: "10px 0 10px 12px",
-                      }}
-                    >
-                      {item.l}
-                    </Link>
-                  ))}
-              </div>
-            ) : (
-              <Link
-                key={k}
-                to={PAGE_PATHS[k]}
-                style={{
-                  color: page === k ? C.purple : C.navy,
-                  textDecoration: "none",
-                  fontSize: 16,
-                  fontWeight: page === k ? 700 : 500,
-                  padding: "12px 0",
-                  minHeight: 44,
-                  display: "flex",
-                  alignItems: "center",
-                }}
-              >
-                {l}
-              </Link>
-            ),
-          )}
-          <CTA to={PAGE_PATHS.pricing} style={{ justifyContent: "center" }}>
-            {MEMBERSHIP_CTAS.nav}
+          <MobileMenu
+            label="For"
+            active={forActive}
+            open={openMenu === "for"}
+            onToggle={() => setOpenMenu((m) => (m === "for" ? null : "for"))}
+            items={FOR_LINKS}
+            pathname={location.pathname}
+          />
+          {PRIMARY_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              style={{
+                color: linkIsActive(location.pathname, item.to)
+                  ? C.purple
+                  : C.navy,
+                textDecoration: "none",
+                fontSize: 16,
+                fontWeight: linkIsActive(location.pathname, item.to) ? 700 : 500,
+                padding: "12px 0",
+                minHeight: 44,
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              {item.l}
+            </Link>
+          ))}
+          <MobileMenu
+            label="About"
+            active={aboutActive}
+            open={openMenu === "about"}
+            onToggle={() =>
+              setOpenMenu((m) => (m === "about" ? null : "about"))
+            }
+            items={ABOUT_LINKS}
+            pathname={location.pathname}
+          />
+          <Link to={PAGE_PATHS.app} className="nav-app-link nav-app-link-mobile">
+            activeX app
+          </Link>
+          <CTA
+            to={PAGE_PATHS.book}
+            style={{ justifyContent: "center", width: "100%" }}
+          >
+            Book a call
           </CTA>
         </div>
       )}
@@ -495,6 +590,10 @@ export function Footer() {
         ["About Hooms", "hooms"],
         ["Results", "results"],
         ["Contact", "contact"],
+        ["The Gap", "theGap"],
+        ["Pilot", "pilot"],
+        ["For professionals", "forProfessionals"],
+        ["activeX app", "app"],
       ],
     },
     {
@@ -503,6 +602,7 @@ export function Footer() {
         ["Privacy Policy", "privacy"],
         ["Terms of Service", "terms"],
         ["Refund Policy", "refund"],
+        ["Data and consent", "dataConsent"],
       ],
     },
   ];

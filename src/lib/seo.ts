@@ -26,20 +26,26 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       "Structured programs, exercise education, and workout tracking in one system. From $19/mo billed annually. Built on the IQ Framework by Ana Coppola.",
   },
+  "/app": {
+    path: "/app",
+    title: "activeX | Train Like You Understand Your Body",
+    description:
+      "Structured programs, exercise education, and workout tracking in one system. From $19/mo billed annually. Built on the IQ Framework by Ana Coppola.",
+  },
   "/iq-framework": {
     path: "/iq-framework",
     title: "IQ Framework | Mobility, Movement & Mindset | activeX",
     description:
       "Learn the activeX IQ Framework: Mobility IQ, Movement IQ, and Mindset IQ. One decision-making system behind every program, workout, and tool on the platform.",
   },
-  "/programs": {
-    path: "/programs",
+  "/app/programs": {
+    path: "/app/programs",
     title: "Fitness Programs & Custom Builder | activeX",
     description:
       "Choose from 40+ structured programs or build your own with the Custom Program Builder. Beginner to advanced, home and gym, all included in activeX membership.",
   },
-  "/pricing": {
-    path: "/pricing",
+  "/app/pricing": {
+    path: "/app/pricing",
     title: "Membership Pricing | Full Access, One Price | activeX",
     description:
       "No tiers, no locked features. Every program, tool, and exercise included. Choose monthly or annual, or go further with coaching, custom plans, and video consults.",
@@ -88,8 +94,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       "One on one coaching for men who run businesses and are done guessing. Three to four sessions a week, built around the calendar you already have. Book a call.",
     ogImage: `${SITE_URL}/images/hooms-stage.jpg`,
   },
-  "/results": {
-    path: "/results",
+  "/app/results": {
+    path: "/app/results",
     title: "Client Transformations | Real Results | activeX",
     description:
       "See client transformations from activeX coaching. Real physiques built with structure — Hannah, Eric, Miryana, Charlie, and more. Results vary.",
@@ -167,6 +173,67 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       "8 week Xmas Shred with Hooms. Custom program, diet, and movement targets written from your onboarding. Only 5 places. $500 prize. Book a call to join.",
     ogImage: `${SITE_URL}/images/hooms-xmas-shred.jpg`,
     robots: "noindex, nofollow",
+  },
+  "/for-clinics": {
+    path: "/for-clinics",
+    title: "For Longevity Clinics | activeX",
+    description:
+      "A delivery and adherence layer for the exercise half of a longevity protocol, with the clinic's precautions carried into the programming.",
+  },
+  "/for-hospitals": {
+    path: "/for-hospitals",
+    title: "For Hospitals and Medical Groups | activeX",
+    description:
+      "A continuity pathway after discharge, with qualified supervision and reportable adherence for the people who leave a service.",
+  },
+  "/for-medical-tourism": {
+    path: "/for-medical-tourism",
+    title: "For Medical Tourism Operators | activeX",
+    description:
+      "An ongoing remote exercise programme attached to a medical tourism package, delivered after the person flies home.",
+  },
+  "/framework": {
+    path: "/framework",
+    title: "The Collaborative Framework | activeX",
+    description:
+      "Scope, referral, consent, and evaluation. How activeX carries exercise delivery between a clinician and a qualified practitioner.",
+  },
+  "/the-gap": {
+    path: "/the-gap",
+    title: "The Gap Between Fitness and Medical Professionals | activeX",
+    description:
+      "Ana Coppola's proposal on the missing procedure between clinical consultations and the gym floor. Download the paper.",
+  },
+  "/pilot": {
+    path: "/pilot",
+    title: "The activeX Pilot | Continuity for Clinical Partners",
+    description:
+      "What participating in the activeX pilot involves, who it is for, and what adherence and delivery measures will be reported.",
+  },
+  "/pilot/apply": {
+    path: "/pilot/apply",
+    title: "Apply to the activeX Pilot",
+    description:
+      "Apply for the activeX pilot. Tell us about your organisation, the people you serve, and how exercise is provided today.",
+    robots: "noindex, nofollow",
+  },
+  "/book": {
+    path: "/book",
+    title: "Book a 30 Minute Call | activeX",
+    description:
+      "Book a 30 minute call to talk through how activeX would carry exercise delivery for your organisation.",
+  },
+  "/for-professionals": {
+    path: "/for-professionals",
+    title: "For Fitness Professionals | activeX",
+    description:
+      "Qualified trainers and allied health professionals who want to work inside the activeX framework can register their interest.",
+  },
+  "/data-and-consent": {
+    path: "/data-and-consent",
+    title: "Data and Consent | activeX",
+    description:
+      "What information moves between a partner organisation and activeX, on what basis, and how a person withdraws consent.",
   },
   "/founding-50": {
     path: "/founding-50",

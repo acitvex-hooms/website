@@ -21,6 +21,27 @@ const isProd = process.env.NODE_ENV === "production" || existsSync(DIST);
 
 const app = new Hono();
 
+/** HTTP 301s for consumer routes moved under /app. Keep in sync with CONSUMER_REDIRECTS. */
+const CONSUMER_REDIRECTS = {
+  "/programs": "/app/programs",
+  "/pricing": "/app/pricing",
+  "/results": "/app/results",
+};
+
+app.use("*", async (c, next) => {
+  if (c.req.method !== "GET" && c.req.method !== "HEAD") {
+    await next();
+    return;
+  }
+  const dest = CONSUMER_REDIRECTS[c.req.path];
+  if (!dest) {
+    await next();
+    return;
+  }
+  const search = new URL(c.req.url).search;
+  return c.redirect(`${dest}${search}`, 301);
+});
+
 app.get("/api/health", (c) =>
   c.json({
     ok: true,

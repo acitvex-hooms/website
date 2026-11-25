@@ -13,6 +13,7 @@ import { Seo } from "./components/Seo";
 import { Footer, Nav } from "./components/Layout";
 import { CHALLENGES, isChallengeLandingPath } from "./lib/challenges";
 import { C, FONT, PAGE_PATHS, isPrivateCoachingPath } from "./lib/tokens";
+import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { ChallengeLandingPage } from "./pages/ChallengeLandingPage";
 import { PrivateCoachingPage } from "./pages/PrivateCoachingPage";
 import { PrivateCoachingWelcomePage } from "./pages/PrivateCoachingWelcomePage";
@@ -38,6 +39,16 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
 import { RefundPage } from "./pages/RefundPage";
 import { Founding50Page } from "./pages/Founding50Page";
+
+function RedirectTo({ to }: { to: string }) {
+  const location = useLocation();
+  return (
+    <Navigate
+      to={{ pathname: to, search: location.search, hash: location.hash }}
+      replace
+    />
+  );
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -109,9 +120,12 @@ function SiteShell() {
       <Nav />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/app" element={<HomePage />} />
         <Route path="/iq-framework" element={<IQPage />} />
-        <Route path="/programs" element={<ProgramsPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/app/programs" element={<ProgramsPage />} />
+        <Route path="/app/pricing" element={<PricingPage />} />
+        <Route path="/programs" element={<RedirectTo to="/app/programs" />} />
+        <Route path="/pricing" element={<RedirectTo to="/app/pricing" />} />
         <Route path="/coaching" element={<CoachingPage />} />
         <Route path="/coaches" element={<CoachesPage />} />
         <Route path="/shop" element={<ShopPage />} />
@@ -146,7 +160,42 @@ function SiteShell() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/about/hooms" element={<HoomsPage />} />
         <Route path="/hooman" element={<HoomanPage />} />
-        <Route path="/results" element={<ResultsPage />} />
+        <Route path="/app/results" element={<ResultsPage />} />
+        <Route path="/results" element={<RedirectTo to="/app/results" />} />
+        <Route
+          path="/for-clinics"
+          element={<PlaceholderPage title="Longevity clinics" />}
+        />
+        <Route
+          path="/for-hospitals"
+          element={<PlaceholderPage title="Hospitals and medical groups" />}
+        />
+        <Route
+          path="/for-medical-tourism"
+          element={<PlaceholderPage title="Medical tourism" />}
+        />
+        <Route
+          path="/framework"
+          element={<PlaceholderPage title="Framework" />}
+        />
+        <Route path="/the-gap" element={<PlaceholderPage title="The Gap" />} />
+        <Route path="/pilot" element={<PlaceholderPage title="Pilot" />} />
+        <Route
+          path="/pilot/apply"
+          element={<PlaceholderPage title="Apply to the pilot" />}
+        />
+        <Route
+          path="/book"
+          element={<PlaceholderPage title="Book a call" />}
+        />
+        <Route
+          path="/for-professionals"
+          element={<PlaceholderPage title="For professionals" />}
+        />
+        <Route
+          path="/data-and-consent"
+          element={<PlaceholderPage title="Data and consent" />}
+        />
         <Route
           path="/about/hooman"
           element={<Navigate to="/about/hooms" replace />}
