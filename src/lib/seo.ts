@@ -22,9 +22,9 @@ export type PageSeo = {
 export const PAGE_SEO: Record<string, PageSeo> = {
   "/": {
     path: "/",
-    title: "activeX | Train Like You Understand Your Body",
+    title: "activeX | The Consultation Ends. The Training Never Starts.",
     description:
-      "Structured programs, exercise education, and workout tracking in one system. From $19/mo billed annually. Built on the IQ Framework by Ana Coppola.",
+      "activeX carries individualised exercise from a consultation into tracked delivery, and reports adherence back. Clinical decisions stay with the clinician.",
   },
   "/app": {
     path: "/app",

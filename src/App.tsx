@@ -26,6 +26,7 @@ import { HoomsPage } from "./pages/HoomsPage";
 import { CoachesPage } from "./pages/CoachesPage";
 import { CoachingPage } from "./pages/CoachingPage";
 import { ContactPage } from "./pages/ContactPage";
+import { B2bHomePage } from "./pages/B2bHomePage";
 import { HomePage } from "./pages/HomePage";
 import { IQPage } from "./pages/IQPage";
 import { PricingPage } from "./pages/PricingPage";
@@ -119,7 +120,7 @@ function SiteShell() {
       <ScrollToTop />
       <Nav />
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<B2bHomePage />} />
         <Route path="/app" element={<HomePage />} />
         <Route path="/iq-framework" element={<IQPage />} />
         <Route path="/app/programs" element={<ProgramsPage />} />

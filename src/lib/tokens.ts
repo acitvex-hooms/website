@@ -150,8 +150,9 @@ export function isB2bPath(pathname: string) {
   );
 }
 
-/** Consumer promo stays on the current homepage until that route is rewritten. */
+/** The public homepage is the clinical page. The membership promo stays on consumer routes. */
 export function showConsumerPromo(pathname: string) {
+  if (pathname === "/") return false;
   return !isB2bPath(pathname);
 }
 
