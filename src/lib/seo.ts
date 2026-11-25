@@ -32,8 +32,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       "Structured programs, exercise education, and workout tracking in one system. From $19/mo billed annually. Built on the IQ Framework by Ana Coppola.",
   },
-  "/iq-framework": {
-    path: "/iq-framework",
+  "/app/iq-framework": {
+    path: "/app/iq-framework",
     title: "IQ Framework | Mobility, Movement & Mindset | activeX",
     description:
       "Learn the activeX IQ Framework: Mobility IQ, Movement IQ, and Mindset IQ. One decision-making system behind every program, workout, and tool on the platform.",

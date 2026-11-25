@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useLocation } from "react-router-dom";
+import { trackB2bEvent } from "../lib/analytics";
 import { leadSource, postLead } from "../lib/leads";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -42,6 +43,9 @@ export function PaperCapture({
         intent: "paper",
       });
       setDone(true);
+      trackB2bEvent("paper_download", {
+        source: leadSource(location.search),
+      });
       onRecorded?.();
     } finally {
       setPending(false);

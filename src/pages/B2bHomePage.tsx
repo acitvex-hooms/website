@@ -40,7 +40,7 @@ export function B2bHomePage() {
         </div>
       </Sec>
 
-      <Sec id="section-gap">
+      <Sec id="b2b-gate">
         <Reveal>
           <h2 className="section-title">{copy.gap.title}</h2>
           <p className="page-lede b2b-lede">{copy.gap.lede}</p>

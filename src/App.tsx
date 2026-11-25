@@ -11,9 +11,17 @@ import { GoogleTags } from "./components/GoogleTags";
 import { MetaPixel } from "./components/MetaPixel";
 import { Seo } from "./components/Seo";
 import { Footer, Nav } from "./components/Layout";
+import { PaperDownloadBar } from "./components/PaperDownloadBar";
 import { CHALLENGES, isChallengeLandingPath } from "./lib/challenges";
 import { C, FONT, PAGE_PATHS, isPrivateCoachingPath } from "./lib/tokens";
+import { BookPage } from "./pages/BookPage";
+import { FrameworkPage } from "./pages/FrameworkPage";
+import { GapPage } from "./pages/GapPage";
+import { PilotApplyPage } from "./pages/PilotApplyPage";
+import { PilotPage } from "./pages/PilotPage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { SegmentPage } from "./pages/SegmentPage";
+import { segments } from "./content/segments";
 import { ChallengeLandingPage } from "./pages/ChallengeLandingPage";
 import { PrivateCoachingPage } from "./pages/PrivateCoachingPage";
 import { PrivateCoachingWelcomePage } from "./pages/PrivateCoachingWelcomePage";
@@ -122,7 +130,8 @@ function SiteShell() {
       <Routes>
         <Route path="/" element={<B2bHomePage />} />
         <Route path="/app" element={<HomePage />} />
-        <Route path="/iq-framework" element={<IQPage />} />
+        <Route path="/app/iq-framework" element={<IQPage />} />
+        <Route path="/iq-framework" element={<RedirectTo to="/app/iq-framework" />} />
         <Route path="/app/programs" element={<ProgramsPage />} />
         <Route path="/app/pricing" element={<PricingPage />} />
         <Route path="/programs" element={<RedirectTo to="/app/programs" />} />
@@ -165,30 +174,21 @@ function SiteShell() {
         <Route path="/results" element={<RedirectTo to="/app/results" />} />
         <Route
           path="/for-clinics"
-          element={<PlaceholderPage title="Longevity clinics" />}
+          element={<SegmentPage segment={segments.clinics} />}
         />
         <Route
           path="/for-hospitals"
-          element={<PlaceholderPage title="Hospitals and medical groups" />}
+          element={<SegmentPage segment={segments.hospitals} />}
         />
         <Route
           path="/for-medical-tourism"
-          element={<PlaceholderPage title="Medical tourism" />}
+          element={<SegmentPage segment={segments.tourism} />}
         />
-        <Route
-          path="/framework"
-          element={<PlaceholderPage title="Framework" />}
-        />
-        <Route path="/the-gap" element={<PlaceholderPage title="The Gap" />} />
-        <Route path="/pilot" element={<PlaceholderPage title="Pilot" />} />
-        <Route
-          path="/pilot/apply"
-          element={<PlaceholderPage title="Apply to the pilot" />}
-        />
-        <Route
-          path="/book"
-          element={<PlaceholderPage title="Book a call" />}
-        />
+        <Route path="/framework" element={<FrameworkPage />} />
+        <Route path="/the-gap" element={<GapPage />} />
+        <Route path="/pilot" element={<PilotPage />} />
+        <Route path="/pilot/apply" element={<PilotApplyPage />} />
+        <Route path="/book" element={<BookPage />} />
         <Route
           path="/for-professionals"
           element={<PlaceholderPage title="For professionals" />}
@@ -208,6 +208,7 @@ function SiteShell() {
         <Route path="/founding-50" element={<Founding50Page />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <PaperDownloadBar />
       <Footer />
     </div>
   );

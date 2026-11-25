@@ -92,7 +92,7 @@ export type PageKey =
 export const PAGE_PATHS: Record<PageKey, string> = {
   home: "/",
   app: "/app",
-  iq: "/iq-framework",
+  iq: "/app/iq-framework",
   programs: "/app/programs",
   pricing: "/app/pricing",
   coaching: "/coaching",
@@ -130,6 +130,7 @@ export const CONSUMER_REDIRECTS: Record<string, string> = {
   "/programs": "/app/programs",
   "/pricing": "/app/pricing",
   "/results": "/app/results",
+  "/iq-framework": "/app/iq-framework",
 };
 
 const B2B_PREFIXES = [
