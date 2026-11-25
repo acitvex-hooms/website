@@ -87,7 +87,7 @@ export const homeContent = {
       {
         name: "Ana Coppola",
         text: "Nearly twenty years in practice, and the author of the proposal this site is built on. She delivers individualised exercise within precautions set by the responsible clinician.",
-        to: "/about",
+        to: "/about/ana",
         image: "/images/ana-hero.webp",
         alt: "Ana Coppola",
       },

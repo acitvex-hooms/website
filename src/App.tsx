@@ -10,6 +10,7 @@ import {
 import { GoogleTags } from "./components/GoogleTags";
 import { MetaPixel } from "./components/MetaPixel";
 import { Seo } from "./components/Seo";
+import { AppSubnav } from "./components/AppSubnav";
 import { Footer, Nav } from "./components/Layout";
 import { PaperDownloadBar } from "./components/PaperDownloadBar";
 import { CHALLENGES, isChallengeLandingPath } from "./lib/challenges";
@@ -26,6 +27,7 @@ import { ChallengeLandingPage } from "./pages/ChallengeLandingPage";
 import { PrivateCoachingPage } from "./pages/PrivateCoachingPage";
 import { PrivateCoachingWelcomePage } from "./pages/PrivateCoachingWelcomePage";
 import { AboutPage } from "./pages/AboutPage";
+import { DataConsentPage } from "./pages/DataConsentPage";
 import { ApplyPage } from "./pages/ApplyPage";
 import { BlogPage } from "./pages/BlogPage";
 import { BlogPostPage } from "./pages/BlogPostPage";
@@ -127,6 +129,7 @@ function SiteShell() {
       <MetaPixel />
       <ScrollToTop />
       <Nav />
+      <AppSubnav />
       <Routes>
         <Route path="/" element={<B2bHomePage />} />
         <Route path="/app" element={<HomePage />} />
@@ -167,7 +170,8 @@ function SiteShell() {
           )),
         )}
         <Route path="/challenge/:slug" element={<ChallengeLandingPage />} />
-        <Route path="/about" element={<AboutPage />} />
+        <Route path="/about/ana" element={<AboutPage />} />
+        <Route path="/about" element={<RedirectTo to="/about/ana" />} />
         <Route path="/about/hooms" element={<HoomsPage />} />
         <Route path="/hooman" element={<HoomanPage />} />
         <Route path="/app/results" element={<ResultsPage />} />
@@ -193,10 +197,7 @@ function SiteShell() {
           path="/for-professionals"
           element={<PlaceholderPage title="For professionals" />}
         />
-        <Route
-          path="/data-and-consent"
-          element={<PlaceholderPage title="Data and consent" />}
-        />
+        <Route path="/data-and-consent" element={<DataConsentPage />} />
         <Route
           path="/about/hooman"
           element={<Navigate to="/about/hooms" replace />}

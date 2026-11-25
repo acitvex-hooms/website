@@ -105,7 +105,7 @@ export const PAGE_PATHS: Record<PageKey, string> = {
   welcomeChallenge: "/welcome-challenge",
   privateCoaching: "/private-coaching",
   privateCoachingWelcome: "/private-coaching/welcome",
-  about: "/about",
+  about: "/about/ana",
   hooms: "/about/hooms",
   hooman: "/hooman",
   results: "/app/results",
@@ -131,6 +131,7 @@ export const CONSUMER_REDIRECTS: Record<string, string> = {
   "/pricing": "/app/pricing",
   "/results": "/app/results",
   "/iq-framework": "/app/iq-framework",
+  "/about": "/about/ana",
 };
 
 const B2B_PREFIXES = [

@@ -75,17 +75,17 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       "Practical writing on the IQ Framework, programming, and how to train with more intention. Guides from Ana Coppola and the activeX team.",
   },
-  "/about": {
-    path: "/about",
-    title: "About Ana Coppola | Co-founder of activeX",
+  "/about/ana": {
+    path: "/about/ana",
+    title: "Ana Coppola | Practitioner and Author of the Proposal | activeX",
     description:
-      "Meet Ana Coppola, co-founder of activeX and creator of the IQ Framework. 18 years coaching, from everyday clients to public figures. Learn why she built activeX.",
+      "Ana Coppola, nearly twenty years in practice, and author of The Gap Between Fitness and Medical Professionals. She delivers exercise within a clinician's precautions.",
   },
   "/about/hooms": {
     path: "/about/hooms",
-    title: "About Hooms | Co-founder of activeX",
+    title: "Hooms | Male Strength and Body Composition | activeX",
     description:
-      "Meet Hooms, co-founder of activeX. Competitive bodybuilder with 20+ years of training experience and hypertrophy specialist. Learn his story.",
+      "Hooms coaches male body composition and strength, including men over 40. Co-founder of activeX, working inside stated precautions.",
   },
   "/hooman": {
     path: "/hooman",
@@ -102,9 +102,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/contact": {
     path: "/contact",
-    title: "Contact activeX | Support & Partnerships",
+    title: "Contact activeX | Clinical Enquiries and Member Support",
     description:
-      "Questions about membership, coaching, or partnerships? Contact the activeX team in Dubai. Email info@activex.fit or send a message through our contact form.",
+      "Clinical organisations can enquire about exercise delivery. Members can reach support for the app, membership, and coaching. Dubai, info@activex.fit.",
   },
   "/privacy": {
     path: "/privacy",

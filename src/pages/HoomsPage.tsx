@@ -23,17 +23,17 @@ export function HoomsPage() {
       <Sec className="sec-page-hero">
         <Split
           imgSide="right"
-          pill="Co-founder"
+          pill="Male body composition and strength"
           title="Hooms"
           titleAs="h1"
-          text="Co-founder of activeX. Competitive bodybuilder. 20+ years training experience."
+          text="Strength and body composition for men over 40. The cohort clinics find hardest to keep training."
           imgFit="contain"
           imgHeight="auto"
           imgRadius={28}
           img={
             <img
-              src="/images/hooms-stage.jpg"
-              alt="Hooms on the Classic Physique stage"
+              src="/images/hooms-portrait.webp"
+              alt="Hooms"
               className="img-portrait"
               style={{
                 width: "100%",
@@ -51,8 +51,10 @@ export function HoomsPage() {
               marginBottom: 16,
             }}
           >
-            Competitive Bodybuilder with over 20 years of training experience,
-            IFBB Pro league competitor in the Classic Physique division. Specializing in advanced hypertrophy & fast fat loss for males.
+            More than twenty years of training. He coaches male body
+            composition and strength inside the same boundaries as the rest of
+            activeX: individualised exercise, not a clinical decision.
+            Competition history sits further down this page.
           </p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {[

@@ -1,208 +1,120 @@
 import { useState, type FormEvent } from "react";
 import { C, FONT } from "../lib/tokens";
-import { CTA, Pill, Reveal, Sec } from "../components/ui";
+import { CTA, Reveal, Sec } from "../components/ui";
 import { trackLead } from "../lib/metaPixel";
 
+type Path = "clinical" | "member";
+
+const inputStyle = {
+  width: "100%",
+  padding: "12px 16px",
+  borderRadius: 10,
+  border: `1px solid ${C.border}`,
+  fontSize: 16,
+  fontFamily: FONT,
+  outline: "none",
+  boxSizing: "border-box" as const,
+};
+
 export function ContactPage() {
-  const [sent, setSent] = useState(false);
+  const [path, setPath] = useState<Path>("clinical");
+  const [sent, setSent] = useState<Path | null>(null);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    trackLead("Contact");
-    setSent(true);
+    trackLead(path === "clinical" ? "Clinical enquiry" : "Member support");
+    setSent(path);
   };
 
   return (
     <Sec className="sec-page-hero">
       <Reveal>
-        <div style={{ textAlign: "center", marginBottom: 36 }}>
-          <Pill>Get in touch</Pill>
-          <h1
-            className="page-title"
-            style={{
-              fontWeight: 800,
-              color: C.navy,
-              marginTop: 16,
-              marginBottom: 12,
-            }}
-          >
-            Contact activeX
-          </h1>
-          <p className="page-lede" style={{ margin: "0 auto" }}>
-            Questions about membership, coaching, or partnerships? We&apos;d love
-            to hear from you.
-          </p>
-        </div>
+        <h1 className="page-title" style={{ color: C.navy, marginTop: 0 }}>
+          Contact
+        </h1>
+        <p className="page-lede">
+          Clinical organisations and members use different paths. Pick the one
+          that matches why you are writing.
+        </p>
       </Reveal>
-      <div
-        className="contact-split"
-        style={{
-          display: "flex",
-          maxWidth: 800,
-          margin: "0 auto",
-        }}
-      >
-        <Reveal style={{ flex: 1, minWidth: 0 }}>
-          <form
-            className="contact-form"
-            onSubmit={onSubmit}
-            style={{
-              background: C.offWhite,
-              borderRadius: 16,
-            }}
-          >
-            {["Name", "Email", "Subject"].map((f) => (
-              <div key={f} style={{ marginBottom: 16 }}>
-                <label
-                  style={{
-                    fontSize: 13,
-                    fontWeight: 600,
-                    color: C.navy,
-                    display: "block",
-                    marginBottom: 6,
-                  }}
-                >
-                  {f}
-                </label>
-                <input
-                  required
-                  name={f.toLowerCase()}
-                  type={f === "Email" ? "email" : "text"}
-                  style={{
-                    width: "100%",
-                    padding: "12px 16px",
-                    borderRadius: 10,
-                    border: `1px solid ${C.border}`,
-                    fontSize: 16,
-                    fontFamily: FONT,
-                    outline: "none",
-                    boxSizing: "border-box",
-                  }}
-                  placeholder={f}
-                />
-              </div>
-            ))}
-            <div style={{ marginBottom: 16 }}>
-              <label
-                style={{
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: C.navy,
-                  display: "block",
-                  marginBottom: 6,
-                }}
-              >
-                Message
-              </label>
-              <textarea
-                required
-                name="message"
-                rows={5}
-                style={{
-                  width: "100%",
-                  padding: "12px 16px",
-                  borderRadius: 10,
-                  border: `1px solid ${C.border}`,
-                  fontSize: 16,
-                  fontFamily: FONT,
-                  outline: "none",
-                  resize: "vertical",
-                  boxSizing: "border-box",
-                }}
-                placeholder="Your message..."
-              />
-            </div>
-            {sent ? (
-              <p
-                style={{
-                  color: C.purple,
-                  fontWeight: 600,
-                  textAlign: "center",
-                  margin: 0,
-                }}
-              >
-                Thanks. We&apos;ll get back to you soon.
-              </p>
-            ) : (
-              <CTA type="submit" style={{ width: "100%" }}>
-                Send Message
-              </CTA>
-            )}
-          </form>
-        </Reveal>
-        <Reveal delay={0.15} style={{ flex: 0.7, minWidth: 0 }}>
-          <h3
-            style={{
-              fontSize: 20,
-              fontWeight: 700,
-              color: C.navy,
-              marginBottom: 20,
-            }}
-          >
-            Other ways to reach us
-          </h3>
-          {[
-            {
-              label: "WhatsApp",
-              value: "+971 55 248 9789",
-              href: "https://wa.me/971552489789",
-            },
-            {
-              label: "Email",
-              value: "info@activex.fit",
-              href: "mailto:info@activex.fit",
-            },
-            {
-              label: "Location",
-              value: "Dubai, UAE",
-            },
-          ].map((c) => (
-            <div
-              key={c.label}
-              style={{
-                display: "flex",
-                gap: 12,
-                marginBottom: 20,
-                alignItems: "flex-start",
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 600,
-                    color: C.textLight,
-                    textTransform: "uppercase",
-                    letterSpacing: 1,
-                  }}
-                >
-                  {c.label}
-                </div>
-                {c.href ? (
-                  <a
-                    href={c.href}
-                    style={{
-                      fontSize: 15,
-                      color: C.navy,
-                      marginTop: 2,
-                      display: "block",
-                      textDecoration: "none",
-                    }}
-                  >
-                    {c.value}
-                  </a>
-                ) : (
-                  <div
-                    style={{ fontSize: 15, color: C.navy, marginTop: 2 }}
-                  >
-                    {c.value}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </Reveal>
+      <div className="contact-paths" role="tablist" aria-label="Contact path">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={path === "clinical"}
+          className={path === "clinical" ? "is-active" : undefined}
+          onClick={() => {
+            setPath("clinical");
+            setSent(null);
+          }}
+        >
+          Clinical enquiry
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={path === "member"}
+          className={path === "member" ? "is-active" : undefined}
+          onClick={() => {
+            setPath("member");
+            setSent(null);
+          }}
+        >
+          Member support
+        </button>
       </div>
+
+      <form className="contact-form apply-form" onSubmit={onSubmit}>
+        {path === "clinical" ? (
+          <p className="page-lede b2b-lede">
+            For clinics, hospitals, and medical tourism operators asking about
+            exercise delivery. This is not a member support ticket.
+          </p>
+        ) : (
+          <p className="page-lede b2b-lede">
+            For app access, membership, coaching, and shop orders.
+          </p>
+        )}
+        <label className="paper-label" htmlFor="name">
+          Name
+        </label>
+        <input id="name" name="name" required style={inputStyle} />
+        <label className="paper-label" htmlFor="email">
+          Email
+        </label>
+        <input id="email" name="email" type="email" required style={inputStyle} />
+        {path === "clinical" && (
+          <>
+            <label className="paper-label" htmlFor="organisation">
+              Organisation
+            </label>
+            <input id="organisation" name="organisation" required style={inputStyle} />
+          </>
+        )}
+        <label className="paper-label" htmlFor="message">
+          Message
+        </label>
+        <textarea id="message" name="message" required rows={5} style={inputStyle} />
+        {sent === path ? (
+          <p className="paper-success" role="status">
+            {path === "clinical"
+              ? "Enquiry noted. We will reply to the email you entered."
+              : "Message noted. Member support will reply to the email you entered."}
+          </p>
+        ) : (
+          <CTA type="submit" style={{ width: "100%" }}>
+            {path === "clinical" ? "Send clinical enquiry" : "Send to member support"}
+          </CTA>
+        )}
+      </form>
+
+      <p className="page-lede" style={{ marginTop: 28 }}>
+        Email <a href="mailto:info@activex.fit">info@activex.fit</a>
+        {" · "}
+        <a href="https://wa.me/971552489789">WhatsApp +971 55 248 9789</a>
+        {" · "}
+        Dubai, UAE
+      </p>
     </Sec>
   );
 }

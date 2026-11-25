@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { MEMBERSHIP_CTAS } from "../lib/membershipCtas";
 import { C, IMG, PAGE_PATHS } from "../lib/tokens";
 import { CTA, Card, Pill, Reveal, Sec, Split } from "../components/ui";
@@ -62,10 +63,10 @@ export function AboutPage() {
       <Sec className="sec-page-hero">
         <Split
           imgSide="right"
-          pill="Co-founder & Head Coach"
+          pill="Practitioner"
           title="Ana Coppola"
           titleAs="h1"
-          text="Co-founder of activeX. Creator of the IQ Framework. Online Coach."
+          text="Nearly twenty years in practice. Author of the proposal The Gap Between Fitness and Medical Professionals."
           imgFit="contain"
           imgHeight="auto"
           imgRadius={IMG.portraitRadius}
@@ -85,73 +86,15 @@ export function AboutPage() {
               marginBottom: 20,
             }}
           >
-            Celebrity personal trainer with over 18 years of experience,
-            Gladiators AUS contestant, Australian Ninja Warrior - season 5
-            contestant, founder and author of Brazilian Butt Express.
+            She delivers individualised exercise within precautions set by the
+            responsible clinician. [VERIFY] Qualifications, written exactly as
+            they should be published. Press and television sit further down
+            this page.
           </p>
+          <Link to={PAGE_PATHS.theGap} style={{ color: C.navy, fontWeight: 600 }}>
+            Read the proposal
+          </Link>
         </Split>
-      </Sec>
-
-      <Sec bg={C.offWhite} className="media-section">
-        <Reveal>
-          <div className="media-header" style={{ textAlign: "center" }}>
-            <Pill>Media</Pill>
-            <h2
-              className="section-title"
-              style={{
-                fontWeight: 800,
-                color: C.navy,
-                marginTop: 16,
-                marginBottom: 0,
-              }}
-            >
-              Press & Appearances
-            </h2>
-          </div>
-        </Reveal>
-
-        <Reveal>
-          <h3 className="media-group-title">Television</h3>
-          <div className="media-grid">
-            {television.map((item) => (
-              <a
-                key={item.title}
-                className="media-item media-item-link"
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={item.image} alt={item.title} loading="lazy" />
-                <span className="media-item-caption">
-                  <strong>{item.title}</strong>
-                  <span>{item.meta}</span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <h3 className="media-group-title media-group-spaced">
-            Print & Digital Press
-          </h3>
-          <div className="media-grid">
-            {printPress.map((item) => (
-              <a
-                key={item.title}
-                className="media-item media-item-link"
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={item.image} alt={item.title} loading="lazy" />
-                <span className="media-item-caption">
-                  <strong>{item.title}</strong>
-                </span>
-              </a>
-            ))}
-          </div>
-        </Reveal>
       </Sec>
 
       <Sec>
@@ -261,6 +204,68 @@ export function AboutPage() {
             </Reveal>
           ))}
         </div>
+      </Sec>
+
+      <Sec bg={C.offWhite} className="media-section">
+        <Reveal>
+          <div className="media-header" style={{ textAlign: "center" }}>
+            <Pill>Media</Pill>
+            <h2
+              className="section-title"
+              style={{
+                fontWeight: 800,
+                color: C.navy,
+                marginTop: 16,
+                marginBottom: 0,
+              }}
+            >
+              Press & Appearances
+            </h2>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h3 className="media-group-title">Television</h3>
+          <div className="media-grid">
+            {television.map((item) => (
+              <a
+                key={item.title}
+                className="media-item media-item-link"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src={item.image} alt={item.title} loading="lazy" />
+                <span className="media-item-caption">
+                  <strong>{item.title}</strong>
+                  <span>{item.meta}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <h3 className="media-group-title media-group-spaced">
+            Print & Digital Press
+          </h3>
+          <div className="media-grid">
+            {printPress.map((item) => (
+              <a
+                key={item.title}
+                className="media-item media-item-link"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src={item.image} alt={item.title} loading="lazy" />
+                <span className="media-item-caption">
+                  <strong>{item.title}</strong>
+                </span>
+              </a>
+            ))}
+          </div>
+        </Reveal>
       </Sec>
 
       <Sec bg={C.navy} className="sec-cta" style={{ textAlign: "center" }}>

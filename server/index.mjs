@@ -27,6 +27,7 @@ const CONSUMER_REDIRECTS = {
   "/pricing": "/app/pricing",
   "/results": "/app/results",
   "/iq-framework": "/app/iq-framework",
+  "/about": "/about/ana",
 };
 
 app.use("*", async (c, next) => {

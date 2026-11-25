@@ -4521,6 +4521,8 @@ body.ch-body ::selection {
 .b2b-lede {
   max-width: 40rem;
   margin-top: 16px;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .b2b-hero-lede {
@@ -4876,6 +4878,78 @@ body.ch-body ::selection {
   margin-top: 20px;
 }
 
+.app-subnav {
+  position: sticky;
+  top: 64px;
+  z-index: 90;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0 12px;
+}
+
+.app-subnav a {
+  flex: 0 0 auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  text-decoration: none;
+  color: #272789;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.app-subnav a.is-active {
+  color: #7828ff;
+  font-weight: 700;
+}
+
+.contact-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 20px 0;
+  max-width: 640px;
+}
+
+.contact-paths button {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #272789;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-paths button.is-active {
+  background: #272789;
+  color: #fff;
+  border-color: #272789;
+}
+
+.consent-section {
+  margin-top: 28px;
+  max-width: 42rem;
+}
+
+.consent-section h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #272789;
+}
+
+.consent-section p {
+  margin: 0;
+  line-height: 1.65;
+  color: #1a1a2e;
+}
+
 .paper-bar {
   position: fixed;
   left: 0;
@@ -4929,5 +5003,10 @@ body.ch-body ::selection {
     grid-template-columns: 1.1fr 2fr auto;
     align-items: center;
     gap: 16px;
+  }
+
+  .app-subnav {
+    top: 76px;
+    padding: 0 24px;
   }
 }
