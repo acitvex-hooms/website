@@ -2,7 +2,10 @@ import { useEffect } from "react";
 import { Sec } from "../components/ui";
 import { trackB2bEvent } from "../lib/analytics";
 
-const BOOKING_URL = (import.meta.env.VITE_BOOKING_EMBED_URL as string | undefined)?.trim();
+const CLINICAL_CALENDLY = "https://calendly.com/activex-info/30min";
+const BOOKING_URL =
+  (import.meta.env.VITE_BOOKING_EMBED_URL as string | undefined)?.trim() ||
+  CLINICAL_CALENDLY;
 
 export function BookPage() {
   useEffect(() => {
