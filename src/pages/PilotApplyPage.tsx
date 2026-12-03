@@ -100,8 +100,8 @@ export function PilotApplyPage() {
       </p>
       {done ? (
         <p className="paper-success" role="status">
-          Application sent to info@activex.fit. We will reply to the work email
-          you entered. Nothing has been booked.
+          Application sent to info@activex.fit. A copy was sent to the work
+          email you entered. Nothing has been booked.
         </p>
       ) : (
         <form className="apply-form" onSubmit={onSubmit}>
