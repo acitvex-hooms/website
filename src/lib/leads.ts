@@ -36,7 +36,7 @@ export async function postLead(lead: PaperLead): Promise<{ ok: true }> {
   return { ok: true };
 }
 
-/** Emails the protocol application to info@activex.fit. */
+/** Emails the protocol application to info@activex.fit and a copy to the applicant. */
 export async function submitApplication(lead: ApplicationLead): Promise<{ ok: true }> {
   const res = await fetch("/api/protocol-apply", {
     method: "POST",

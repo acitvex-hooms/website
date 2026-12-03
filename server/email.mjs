@@ -359,15 +359,7 @@ export async function sendProtocolApplication(opts) {
   const row = (label, value) =>
     `<p style="margin:0 0 8px;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value || "")}</p>`;
 
-  const info = await transporter().sendMail({
-    from: fromAddress(),
-    to: "info@activex.fit",
-    replyTo: opts.email,
-    subject: `Protocol application: ${opts.organisation}`,
-    html: `
-      <div style="font-family:Montserrat,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#1a1a2e;">
-        <h2 style="color:#272789;margin-bottom:8px;">Protocol application</h2>
-        <p style="color:#4a4a6a;margin-top:0;">From activex.fit/protocol/apply</p>
+  const details = `
         ${row("Organisation", opts.organisation)}
         ${row("Role", opts.role)}
         ${row("Country", opts.country)}
@@ -381,6 +373,34 @@ export async function sendProtocolApplication(opts) {
         ${row("Work email", opts.email)}
         ${row("Consent", "Confirmed. activeX may contact them about this protocol.")}
         ${row("Source", opts.source)}
+  `;
+
+  const info = await transporter().sendMail({
+    from: fromAddress(),
+    to: "info@activex.fit",
+    replyTo: opts.email,
+    subject: `Protocol application: ${opts.organisation}`,
+    html: `
+      <div style="font-family:Montserrat,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#1a1a2e;">
+        <h2 style="color:#272789;margin-bottom:8px;">Protocol application</h2>
+        <p style="color:#4a4a6a;margin-top:0;">From activex.fit/protocol/apply</p>
+        ${details}
+      </div>
+    `,
+  });
+
+  await transporter().sendMail({
+    from: fromAddress(),
+    to: opts.email,
+    replyTo: "info@activex.fit",
+    subject: "We received your activeX protocol application",
+    html: `
+      <div style="font-family:Montserrat,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#1a1a2e;">
+        <h2 style="color:#272789;margin-bottom:8px;">We received your application</h2>
+        <p>This is a copy of the protocol application sent to info@activex.fit. Nothing has been booked, and the protocol has not started.</p>
+        <p>activeX delivers individualised exercise within precautions set by the responsible clinician, and reports adherence and relevant observations back. Clinical decisions remain with the clinician.</p>
+        ${details}
+        <p>Reply to this email if anything needs correcting.</p>
       </div>
     `,
   });
