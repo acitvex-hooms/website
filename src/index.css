@@ -1179,11 +1179,6 @@ textarea:focus-visible {
   }
 }
 
-.promo-banner {
-  padding: 8px 16px !important;
-  font-size: 12px !important;
-}
-
 .site-nav {
   height: 64px !important;
   padding: 0 16px !important;
@@ -1194,10 +1189,11 @@ textarea:focus-visible {
 
 /* Mobile-first nav: burger by default, desktop links from 901px */
 .nav-app-link {
-  color: #4a4a6a;
+  color: #272789;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
+  opacity: 0.85;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1206,6 +1202,7 @@ textarea:focus-visible {
 .nav-app-link-mobile {
   padding: 12px 0;
   font-size: 16px;
+  opacity: 1;
 }
 
 .nav-desktop {
@@ -2230,11 +2227,6 @@ body.nav-open {
 
   .card {
     padding: 32px !important;
-  }
-
-  .promo-banner {
-    padding: 10px 24px !important;
-    font-size: 13px !important;
   }
 
   .site-nav {
@@ -4828,6 +4820,15 @@ body.ch-body ::selection {
   line-height: 1.7;
   color: #1a1a2e;
   max-width: 42rem;
+  margin: 0;
+}
+
+.gap-reading p + p {
+  margin-top: 16px;
+}
+
+.gap-reading + .section-title {
+  margin-top: 40px;
 }
 
 .apply-form {
@@ -4878,35 +4879,6 @@ body.ch-body ::selection {
   margin-top: 20px;
 }
 
-.app-subnav {
-  position: sticky;
-  top: 64px;
-  z-index: 90;
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 0 12px;
-}
-
-.app-subnav a {
-  flex: 0 0 auto;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 12px;
-  text-decoration: none;
-  color: #272789;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.app-subnav a.is-active {
-  color: #7828ff;
-  font-weight: 700;
-}
-
 .contact-paths {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -4931,23 +4903,6 @@ body.ch-body ::selection {
   background: #272789;
   color: #fff;
   border-color: #272789;
-}
-
-.consent-section {
-  margin-top: 28px;
-  max-width: 42rem;
-}
-
-.consent-section h2 {
-  margin: 0 0 8px;
-  font-size: 22px;
-  color: #272789;
-}
-
-.consent-section p {
-  margin: 0;
-  line-height: 1.65;
-  color: #1a1a2e;
 }
 
 .paper-bar {
@@ -5005,8 +4960,4 @@ body.ch-body ::selection {
     gap: 16px;
   }
 
-  .app-subnav {
-    top: 76px;
-    padding: 0 24px;
-  }
 }

@@ -12,6 +12,8 @@ import {
   sendChallengeApplication,
   sendPrivateCoachingEnquiry,
   sendPrivateCoachingOnboarding,
+  sendPaperRequest,
+  sendProtocolApplication,
 } from "./email.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -28,9 +30,14 @@ const CONSUMER_REDIRECTS = {
   "/results": "/app/results",
   "/iq-framework": "/app/iq-framework",
   "/about": "/about/ana",
+  "/pilot": "/protocol",
+  "/pilot/apply": "/protocol/apply",
 };
 
 app.use("*", async (c, next) => {
+  if (c.req.path.startsWith("/papers/")) {
+    return c.text("Not found", 404);
+  }
   if (c.req.method !== "GET" && c.req.method !== "HEAD") {
     await next();
     return;
@@ -96,6 +103,91 @@ app.post("/api/stripe/webhook", async (c) => {
   } catch (err) {
     console.error("[webhook] fulfill error", err);
     return c.json({ error: "Fulfillment failed" }, 500);
+  }
+});
+
+app.post("/api/paper", async (c) => {
+  let body;
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: "Invalid request" }, 400);
+  }
+
+  const email = String(body?.email ?? "").trim().slice(0, 120);
+  const source = String(body?.source ?? "").replace(/\s+/g, " ").trim().slice(0, 120) || "direct";
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!emailOk) return c.json({ error: "Enter a valid email address." }, 400);
+
+  const pdfName = "The Gap Between Fitness and Medical Professionals (activeX).pdf";
+  const pdfPath = join(ROOT, "server", "papers", pdfName);
+  if (!existsSync(pdfPath)) {
+    console.error("[paper] PDF missing");
+    return c.json({ error: "Could not send the paper." }, 500);
+  }
+
+  try {
+    await sendPaperRequest({ email, source, pdfPath });
+    return c.json({ ok: true });
+  } catch (err) {
+    console.error("[paper] email failed", err);
+    return c.json({ error: "Could not send the paper." }, 500);
+  }
+});
+
+app.post("/api/protocol-apply", async (c) => {
+  let body;
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: "Invalid request" }, 400);
+  }
+
+  const field = (key, max = 240) =>
+    String(body?.[key] ?? "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, max);
+
+  const application = {
+    organisation: field("organisation", 160),
+    role: field("role", 120),
+    country: field("country", 80),
+    organisationType: field("organisationType", 80),
+    group: field("group", 240),
+    headcount: field("headcount", 80),
+    currentProvision: field("currentProvision", 2000),
+    timeframe: field("timeframe", 80),
+    name: field("name", 120),
+    whatsapp: field("whatsapp", 40),
+    email: field("email", 120),
+    source: field("source", 120) || "direct",
+  };
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(application.email);
+  const whatsappOk = (application.whatsapp.match(/\d/g) || []).length >= 8;
+  const missing = [
+    "organisation",
+    "role",
+    "country",
+    "organisationType",
+    "group",
+    "headcount",
+    "currentProvision",
+    "timeframe",
+    "name",
+  ].some((key) => !application[key]);
+
+  if (missing || !emailOk || !whatsappOk) {
+    return c.json({ error: "Please complete the required fields." }, 400);
+  }
+
+  try {
+    await sendProtocolApplication(application);
+    return c.json({ ok: true });
+  } catch (err) {
+    console.error("[protocol-apply] email failed", err);
+    return c.json({ error: "Could not send application." }, 500);
   }
 });
 

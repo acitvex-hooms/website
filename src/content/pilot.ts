@@ -1,7 +1,7 @@
 export const pilotContent = {
-  eyebrow: "Pilot",
-  title: "What will be measured. Nothing is claimed yet.",
-  lede: "The pilot is a bounded engagement with one organisation. It describes future measures. It does not publish figures, logos, or quotes, because none have been produced and approved.",
+  eyebrow: "Protocol",
+  title: "8, 12, or 16 weeks. The clinic chooses.",
+  lede: "Ana, Hooms, or an activeX coach delivers the protocol. There is no limit on who can be included for now. The record covers delivery and adherence. No outcome figures are published.",
   willMeasure: [
     "Adherence rate",
     "Session completion",
@@ -9,13 +9,13 @@ export const pilotContent = {
     "Drop off timing",
     "The escalation log",
   ],
+  runsTitle: "How it runs",
   open: [
-    "[VERIFY] How long a pilot runs.",
-    "[VERIFY] Cohort size.",
-    "[VERIFY] Which population is accepted.",
-    "[VERIFY] Who delivers the exercise.",
+    "The clinic chooses 8, 12, or 16 weeks.",
+    "There is no limit on the population for now.",
+    "Ana, Hooms, or an activeX coach delivers the protocol.",
   ],
-  cta: { label: "Apply to the pilot", to: "/pilot/apply" },
+  cta: { label: "Start the protocol", to: "/protocol/apply" },
 };
 
 export const ORG_TYPES = [

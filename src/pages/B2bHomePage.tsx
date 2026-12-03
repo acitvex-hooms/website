@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaqAccordion } from "../components/FaqAccordion";
+import { Hero } from "../components/Hero";
 import { PaperCapture } from "../components/PaperCapture";
 import { ScopeBoundary } from "../components/ScopeBoundary";
 import { CTA, Phone, Reveal, Sec } from "../components/ui";
@@ -10,19 +11,20 @@ const copy = homeContent;
 export function B2bHomePage() {
   return (
     <>
-      <Sec id="section-hero" className="b2b-hero sec-page-hero">
-        <Reveal>
-          <p className="b2b-kicker">activeX for clinical organisations</p>
-          <h1 className="page-title b2b-hero-title">{copy.hero.headline}</h1>
-          <p className="page-lede b2b-hero-lede">{copy.hero.subhead}</p>
-          <div className="cta-row b2b-hero-actions">
-            <CTA to={copy.hero.primaryCta.to}>{copy.hero.primaryCta.label}</CTA>
-            <Link to={copy.hero.secondaryCta.to} className="b2b-text-link">
-              {copy.hero.secondaryCta.label}
-            </Link>
-          </div>
-        </Reveal>
-      </Sec>
+      <Hero
+        copy={{
+          kicker: "activeX for clinical organisations",
+          title: (
+            <>
+              The consultation ends. The training{" "}
+              <span className="hero-accent">never</span> starts.
+            </>
+          ),
+          lede: copy.hero.subhead,
+          primary: copy.hero.primaryCta,
+          secondary: copy.hero.secondaryCta,
+        }}
+      />
 
       <Sec id="section-segments" bg="#F9F9FA">
         <Reveal>
@@ -77,6 +79,9 @@ export function B2bHomePage() {
         <Reveal>
           <h2 className="section-title">{copy.platform.title}</h2>
           <p className="page-lede b2b-lede">{copy.platform.lede}</p>
+          <Link to={copy.platform.link.to} className="b2b-text-link b2b-text-link-dark">
+            {copy.platform.link.label}
+          </Link>
         </Reveal>
         <div className="b2b-screens">
           {copy.platform.screens.map((screen) => (
@@ -103,7 +108,7 @@ export function B2bHomePage() {
       <Sec id="section-practitioners" bg="#F9F9FA">
         <Reveal>
           <h2 className="section-title">{copy.practitioners.title}</h2>
-          <p className="verify-note">{copy.practitioners.note}</p>
+          <p className="page-lede b2b-lede">{copy.practitioners.note}</p>
         </Reveal>
         <div className="practitioner-grid">
           {copy.practitioners.people.map((person) => (
@@ -123,7 +128,6 @@ export function B2bHomePage() {
             <strong>The Gap</strong>
           </div>
           <div>
-            <p className="verify-note">{copy.paper.coverNote}</p>
             <PaperCapture
               title={copy.paper.title}
               description={copy.paper.description}

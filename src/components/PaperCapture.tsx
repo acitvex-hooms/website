@@ -47,6 +47,8 @@ export function PaperCapture({
         source: leadSource(location.search),
       });
       onRecorded?.();
+    } catch {
+      setError("The paper could not be sent. Email info@activex.fit and we will send it.");
     } finally {
       setPending(false);
     }

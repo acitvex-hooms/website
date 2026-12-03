@@ -292,6 +292,102 @@ export async function sendPrivateCoachingEnquiry(opts) {
   return { id: info.messageId };
 }
 
+/**
+ * Emails the proposal PDF to the address entered, and tells info@activex.fit.
+ * @param {{ email: string, source: string, pdfPath: string }} opts
+ */
+export async function sendPaperRequest(opts) {
+  const sent = await transporter().sendMail({
+    from: "activeX <info@activex.fit>",
+    to: opts.email,
+    replyTo: "info@activex.fit",
+    subject: "The Gap Between Fitness and Medical Professionals",
+    html: `
+      <div style="font-family:Montserrat,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#1a1a2e;">
+        <h2 style="color:#272789;margin-bottom:8px;">The Gap Between Fitness and Medical Professionals</h2>
+        <p>Ana Coppola's proposal is attached.</p>
+        <p>activeX delivers individualised exercise within precautions set by the responsible clinician, and reports adherence and relevant observations back. Clinical decisions remain with the clinician.</p>
+      </div>
+    `,
+    attachments: [
+      {
+        filename: "The Gap Between Fitness and Medical Professionals (activeX).pdf",
+        path: opts.pdfPath,
+      },
+    ],
+  });
+
+  try {
+    await transporter().sendMail({
+      from: fromAddress(),
+      to: "info@activex.fit",
+      replyTo: opts.email,
+      subject: `Paper requested: ${opts.email}`,
+      html: `
+        <div style="font-family:Montserrat,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#1a1a2e;">
+          <h2 style="color:#272789;margin-bottom:8px;">Paper requested</h2>
+          <p style="margin:0 0 8px;"><strong>Work email:</strong> ${escapeHtml(opts.email)}</p>
+          <p style="margin:0 0 8px;"><strong>Source:</strong> ${escapeHtml(opts.source || "direct")}</p>
+          <p style="margin:0;">The proposal PDF was emailed to that address.</p>
+        </div>
+      `,
+    });
+  } catch (err) {
+    console.error("[paper] team notice failed", err);
+  }
+
+  return { id: sent.messageId };
+}
+
+/**
+ * @param {{
+ *   organisation: string,
+ *   role: string,
+ *   country: string,
+ *   organisationType: string,
+ *   group: string,
+ *   headcount: string,
+ *   currentProvision: string,
+ *   timeframe: string,
+ *   name: string,
+ *   whatsapp: string,
+ *   email: string,
+ *   source: string,
+ * }} opts
+ */
+export async function sendProtocolApplication(opts) {
+  const row = (label, value) =>
+    `<p style="margin:0 0 8px;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value || "")}</p>`;
+
+  const info = await transporter().sendMail({
+    from: fromAddress(),
+    to: "info@activex.fit",
+    replyTo: opts.email,
+    subject: `Protocol application: ${opts.organisation}`,
+    html: `
+      <div style="font-family:Montserrat,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#1a1a2e;">
+        <h2 style="color:#272789;margin-bottom:8px;">Protocol application</h2>
+        <p style="color:#4a4a6a;margin-top:0;">From activex.fit/protocol/apply</p>
+        ${row("Organisation", opts.organisation)}
+        ${row("Role", opts.role)}
+        ${row("Country", opts.country)}
+        ${row("Organisation type", opts.organisationType)}
+        ${row("Which group of people", opts.group)}
+        ${row("How many people", opts.headcount)}
+        ${row("Preferred length", opts.timeframe)}
+        ${row("Current exercise provision", opts.currentProvision)}
+        ${row("Name", opts.name)}
+        ${row("WhatsApp number", opts.whatsapp)}
+        ${row("Work email", opts.email)}
+        ${row("Consent", "Confirmed. activeX may contact them about this protocol.")}
+        ${row("Source", opts.source)}
+      </div>
+    `,
+  });
+
+  return { id: info.messageId };
+}
+
 const ONBOARDING_LABELS = {
   type: "Form",
   fullName: "Full name",

@@ -16,24 +16,36 @@ export type ApplicationLead = {
   currentProvision: string;
   timeframe: string;
   name: string;
+  whatsapp: string;
   email: string;
   consent: true;
   source: string;
   intent: "application";
 };
 
-/**
- * Stub. Replace this function when a single provider (for example Klaviyo) is chosen.
- * Callers should treat a resolved `{ ok: true }` as recorded.
- */
-export async function postLead(_lead: PaperLead): Promise<{ ok: true }> {
+/** Emails the proposal PDF to the address entered, and notifies info@activex.fit. */
+export async function postLead(lead: PaperLead): Promise<{ ok: true }> {
+  const res = await fetch("/api/paper", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: lead.email, source: lead.source }),
+  });
+  if (!res.ok) {
+    throw new Error("Could not send the paper.");
+  }
   return { ok: true };
 }
 
-/** Stub. Same provider hook as postLead, kept separate so the forms do not share a payload. */
-export async function submitApplication(
-  _lead: ApplicationLead,
-): Promise<{ ok: true }> {
+/** Emails the protocol application to info@activex.fit. */
+export async function submitApplication(lead: ApplicationLead): Promise<{ ok: true }> {
+  const res = await fetch("/api/protocol-apply", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(lead),
+  });
+  if (!res.ok) {
+    throw new Error("Could not send application.");
+  }
   return { ok: true };
 }
 

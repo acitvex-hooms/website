@@ -10,7 +10,6 @@ import {
 import { GoogleTags } from "./components/GoogleTags";
 import { MetaPixel } from "./components/MetaPixel";
 import { Seo } from "./components/Seo";
-import { AppSubnav } from "./components/AppSubnav";
 import { Footer, Nav } from "./components/Layout";
 import { PaperDownloadBar } from "./components/PaperDownloadBar";
 import { CHALLENGES, isChallengeLandingPath } from "./lib/challenges";
@@ -129,7 +128,6 @@ function SiteShell() {
       <MetaPixel />
       <ScrollToTop />
       <Nav />
-      <AppSubnav />
       <Routes>
         <Route path="/" element={<B2bHomePage />} />
         <Route path="/app" element={<HomePage />} />
@@ -190,8 +188,10 @@ function SiteShell() {
         />
         <Route path="/framework" element={<FrameworkPage />} />
         <Route path="/the-gap" element={<GapPage />} />
-        <Route path="/pilot" element={<PilotPage />} />
-        <Route path="/pilot/apply" element={<PilotApplyPage />} />
+        <Route path="/protocol" element={<PilotPage />} />
+        <Route path="/protocol/apply" element={<PilotApplyPage />} />
+        <Route path="/pilot" element={<RedirectTo to="/protocol" />} />
+        <Route path="/pilot/apply" element={<RedirectTo to="/protocol/apply" />} />
         <Route path="/book" element={<BookPage />} />
         <Route
           path="/for-professionals"

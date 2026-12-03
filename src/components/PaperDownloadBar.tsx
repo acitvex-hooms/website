@@ -35,7 +35,7 @@ export function PaperDownloadBar() {
   if (!enabled || !passed || dismissed) return null;
 
   return (
-    <aside className="paper-bar" aria-label="Download the proposal">
+    <aside className="paper-bar" aria-label="Email the proposal">
       <div className="paper-bar-inner">
         <p>The proposal is the shortest way to read the argument.</p>
         <PaperCapture

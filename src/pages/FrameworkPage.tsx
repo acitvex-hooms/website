@@ -6,11 +6,11 @@ import { frameworkContent as copy } from "../content/framework";
 export function FrameworkPage() {
   return (
     <>
-      <Sec className="sec-page-hero">
+      <Sec className="b2b-hero sec-page-hero">
         <Reveal>
-          <p className="b2b-kicker b2b-kicker-dark">{copy.eyebrow}</p>
-          <h1 className="page-title">{copy.title}</h1>
-          <p className="page-lede b2b-lede">{copy.lede}</p>
+          <p className="b2b-kicker">{copy.eyebrow}</p>
+          <h1 className="page-title b2b-hero-title">{copy.title}</h1>
+          <p className="page-lede b2b-hero-lede">{copy.lede}</p>
         </Reveal>
       </Sec>
 

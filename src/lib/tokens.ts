@@ -118,8 +118,8 @@ export const PAGE_PATHS: Record<PageKey, string> = {
   forTourism: "/for-medical-tourism",
   framework: "/framework",
   theGap: "/the-gap",
-  pilot: "/pilot",
-  pilotApply: "/pilot/apply",
+  pilot: "/protocol",
+  pilotApply: "/protocol/apply",
   book: "/book",
   forProfessionals: "/for-professionals",
   dataConsent: "/data-and-consent",
@@ -132,31 +132,9 @@ export const CONSUMER_REDIRECTS: Record<string, string> = {
   "/results": "/app/results",
   "/iq-framework": "/app/iq-framework",
   "/about": "/about/ana",
+  "/pilot": "/protocol",
+  "/pilot/apply": "/protocol/apply",
 };
-
-const B2B_PREFIXES = [
-  "/for-clinics",
-  "/for-hospitals",
-  "/for-medical-tourism",
-  "/framework",
-  "/the-gap",
-  "/pilot",
-  "/book",
-  "/for-professionals",
-  "/data-and-consent",
-];
-
-export function isB2bPath(pathname: string) {
-  return B2B_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );
-}
-
-/** The public homepage is the clinical page. The membership promo stays on consumer routes. */
-export function showConsumerPromo(pathname: string) {
-  if (pathname === "/") return false;
-  return !isB2bPath(pathname);
-}
 
 export const PATH_TO_PAGE: Record<string, PageKey> = Object.fromEntries(
   Object.entries(PAGE_PATHS).map(([k, v]) => [v, k as PageKey]),

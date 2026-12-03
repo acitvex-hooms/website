@@ -6,7 +6,7 @@ export const homeContent = {
     subhead:
       "The gap sits between the medical professional, who holds the clinical decisions, and the fitness professional, who delivers exercise inside agreed boundaries. Nobody currently carries the plan across, or carries relevant information back.",
     primaryCta: { label: "Book a 30 minute call", to: "/book" },
-    secondaryCta: { label: "Apply to the pilot", to: "/pilot/apply" },
+    secondaryCta: { label: "Start the protocol", to: "/protocol/apply" },
   },
   segments: {
     kicker: "Who this is for",
@@ -46,7 +46,7 @@ export const homeContent = {
   what: {
     title: "What activeX is",
     statements: [
-      "A delivery platform that already runs.",
+      "A protocol delivered by Ana, Hooms, or an activeX coach.",
       "A methodology that governs exercise selection and load.",
       "Qualified practitioners who work inside stated boundaries.",
     ],
@@ -54,8 +54,9 @@ export const homeContent = {
   },
   boundary: boundaryCopy,
   platform: {
-    title: "A system that already runs",
-    lede: "A clinic does not commission new software. Programs, an exercise library with cues, and tracking are already the delivery and reporting surface.",
+    title: "The app is for individuals.",
+    lede: "The activeX app is training and nutrition logging for regular people. It does not include the longevity protocol. Clinics work with Ana, Hooms, or an activeX coach.",
+    link: { label: "See the app", to: "/app" },
     screens: [
       {
         src: "/images/app-home.png",
@@ -71,7 +72,7 @@ export const homeContent = {
   },
   measurement: {
     title: "If it cannot be measured, it cannot be handed back.",
-    lede: "A pilot partner receives a record of delivery. No outcome figures are published until a pilot has produced them and the organisation has approved them in writing.",
+    lede: "A clinic receives a record of delivery. No outcome figures are published.",
     items: [
       "Adherence rate",
       "Session completion",
@@ -82,7 +83,7 @@ export const homeContent = {
   },
   practitioners: {
     title: "The practitioners",
-    note: "[VERIFY] Whether a pilot is delivered by Ana and Hooms personally, by a vetted practitioner network, or by the organisation's own staff.",
+    note: "The protocol is delivered by Ana, Hooms, or an activeX coach.",
     people: [
       {
         name: "Ana Coppola",
@@ -95,8 +96,8 @@ export const homeContent = {
         name: "Hooms",
         text: "Male body composition and strength, including the men over 40 that clinics find hardest to keep training. He works inside the same stated boundaries.",
         to: "/about/hooms",
-        image: "/images/hooms-portrait.webp",
-        alt: "Hooms",
+        image: "/images/hooms-stage.jpg",
+        alt: "Hooms on the Classic Physique stage",
       },
     ],
   },
@@ -104,20 +105,18 @@ export const homeContent = {
     title: "The Gap Between Fitness and Medical Professionals",
     description:
       "Ana Coppola's proposal. The medical professional holds responsibility for medical decisions. The fitness professional delivers individualised exercise within agreed boundaries. Nobody crosses the line.",
-    coverNote: "[VERIFY] Paper cover image and PDF file.",
     button: "Email me the paper",
-    success:
-      "Your email is recorded. The paper file is [VERIFY] and is not available for download yet.",
+    success: "The paper has been emailed to you from info@activex.fit.",
   },
   pilot: {
-    title: "A pilot, not a promise",
-    lede: "One organisation. Exercise delivery that is tracked and handed back. What will be measured is stated in the future tense, because there are no pilot results yet.",
+    title: "A protocol of 8, 12, or 16 weeks.",
+    lede: "The clinic chooses the length. There is no limit on who can be included for now. Ana, Hooms, or an activeX coach delivers the protocol.",
     points: [
-      "[VERIFY] Who the first pilot is for, including population and cohort size.",
-      "[VERIFY] What participating involves, and how long it runs.",
-      "Adherence, session completion, load progression, drop off timing, and the escalation log will be recorded.",
+      "The clinic chooses 8, 12, or 16 weeks.",
+      "There is no limit on the population for now.",
+      "Adherence, session completion, load progression, drop off timing, and the escalation log are recorded.",
     ],
-    link: { label: "Read the pilot terms", to: "/pilot" },
+    link: { label: "Read the protocol", to: "/protocol" },
   },
   faq: {
     title: "Questions a clinical director asks first",
@@ -128,7 +127,7 @@ export const homeContent = {
       },
       {
         q: "What data moves, and with whose consent?",
-        a: "Only information that is relevant to exercise delivery moves, and only with consent. What is shared, in which direction, who sees it, and how a person withdraws is described on the data and consent page. [VERIFY] Storage location and any transfer of health data.",
+        a: "Only information that is relevant to exercise delivery moves, and only with consent. What is shared, in which direction, who sees it, and how a person withdraws is described on the data and consent page. Health related data is stored on the activeX server, with security protocols in place. For the general public, the privacy policy applies.",
       },
       {
         q: "What qualifications does the delivery side hold?",
@@ -139,19 +138,15 @@ export const homeContent = {
         a: "The practitioner stops inside their scope and reports the observation back to the responsible clinician through the escalation log. activeX does not interpret medical information.",
       },
       {
-        q: "What does it cost a clinic?",
-        a: "[VERIFY] The commercial model is not set. No price is published until it is.",
-      },
-      {
-        q: "How long does a pilot run?",
-        a: "[VERIFY] Pilot length, cohort size, and population are not set.",
+        q: "How long does a protocol run?",
+        a: "The clinic chooses 8, 12, or 16 weeks. There is no limit on who can be included for now.",
       },
     ],
   },
   close: {
     title: "Two ways to start.",
-    lede: "A director who has decided can apply to the pilot. A director who is still reading can book a call. Neither path is blocked by the other.",
+    lede: "A director who has decided can start the protocol. A director who is still reading can book a call. Neither path is blocked by the other.",
     primaryCta: { label: "Book a 30 minute call", to: "/book" },
-    secondaryCta: { label: "Apply to the pilot", to: "/pilot/apply" },
+    secondaryCta: { label: "Start the protocol", to: "/protocol/apply" },
   },
 } as const;

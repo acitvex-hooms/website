@@ -22,7 +22,7 @@ export function PilotPage() {
       </Sec>
 
       <Sec bg="#F9F9FA">
-        <h2 className="section-title">Still to be set</h2>
+        <h2 className="section-title">{copy.runsTitle}</h2>
         <ul className="what-list">
           {copy.open.map((item) => (
             <li key={item}>{item}</li>

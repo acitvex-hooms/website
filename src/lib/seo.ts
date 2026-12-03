@@ -30,7 +30,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     path: "/app",
     title: "activeX | Train Like You Understand Your Body",
     description:
-      "Structured programs, exercise education, and workout tracking in one system. From $19/mo billed annually. Built on the IQ Framework by Ana Coppola.",
+      "The activeX app is for individuals: training programs and nutrition logging. The longevity protocol is not included. From $19/mo billed annually.",
   },
   "/app/iq-framework": {
     path: "/app/iq-framework",
@@ -202,19 +202,19 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     path: "/the-gap",
     title: "The Gap Between Fitness and Medical Professionals | activeX",
     description:
-      "Ana Coppola's proposal on the missing procedure between clinical consultations and the gym floor. Download the paper.",
+      "Ana Coppola's proposal on the missing procedure between clinical consultations and the gym floor. Enter an email address and the paper is sent from info@activex.fit.",
   },
-  "/pilot": {
-    path: "/pilot",
-    title: "The activeX Pilot | Continuity for Clinical Partners",
+  "/protocol": {
+    path: "/protocol",
+    title: "The activeX Protocol | 8, 12, or 16 Weeks",
     description:
-      "What participating in the activeX pilot involves, who it is for, and what adherence and delivery measures will be reported.",
+      "A clinic chooses an 8, 12, or 16 week protocol. Ana, Hooms, or an activeX coach delivers it, and adherence is reported back.",
   },
-  "/pilot/apply": {
-    path: "/pilot/apply",
-    title: "Apply to the activeX Pilot",
+  "/protocol/apply": {
+    path: "/protocol/apply",
+    title: "Start the activeX Protocol",
     description:
-      "Apply for the activeX pilot. Tell us about your organisation, the people you serve, and how exercise is provided today.",
+      "Tell activeX about your organisation and the people you want the protocol for. The clinic chooses 8, 12, or 16 weeks.",
     robots: "noindex, nofollow",
   },
   "/book": {

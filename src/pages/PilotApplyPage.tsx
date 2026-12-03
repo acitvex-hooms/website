@@ -13,8 +13,9 @@ const FIELDS = [
   ["country", "Country", "text"],
   ["group", "Which group of people", "text"],
   ["headcount", "How many people", "text"],
-  ["timeframe", "Timeframe", "text"],
+  ["timeframe", "Preferred length (8, 12, or 16 weeks)", "text"],
   ["name", "Your name", "text"],
+  ["whatsapp", "WhatsApp number", "tel"],
   ["email", "Work email", "email"],
 ] as const;
 
@@ -29,9 +30,14 @@ export function PilotApplyPage() {
     const data = new FormData(e.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
     const email = value("email");
+    const whatsapp = value("whatsapp");
     const consent = data.get("consent") === "yes";
     if (!EMAIL.test(email)) {
       setError("Enter a valid work email.");
+      return;
+    }
+    if ((whatsapp.match(/\d/g) || []).length < 8) {
+      setError("Enter a WhatsApp number with the country code.");
       return;
     }
     if (!consent) {
@@ -48,6 +54,7 @@ export function PilotApplyPage() {
       "currentProvision",
       "timeframe",
       "name",
+      "whatsapp",
     ];
     if (required.some((key) => !value(key))) {
       setError("Complete every field.");
@@ -66,6 +73,7 @@ export function PilotApplyPage() {
         currentProvision: value("currentProvision"),
         timeframe: value("timeframe"),
         name: value("name"),
+        whatsapp,
         email,
         consent: true,
         source: value("source") || leadSource(location.search),
@@ -75,6 +83,8 @@ export function PilotApplyPage() {
         source: value("source") || leadSource(location.search),
       });
       setDone(true);
+    } catch {
+      setError("The application could not be sent. Email info@activex.fit and we will take it from there.");
     } finally {
       setPending(false);
     }
@@ -82,15 +92,16 @@ export function PilotApplyPage() {
 
   return (
     <Sec className="sec-page-hero">
-      <h1 className="page-title">Apply to the pilot</h1>
+      <h1 className="page-title">Start the protocol</h1>
       <p className="page-lede b2b-lede">
-        Tell us about the organisation and the people you want exercise delivery
-        for. This does not book a call, and it does not start a pilot.
+        Tell us about the organisation and the people you want the protocol for.
+        The clinic chooses 8, 12, or 16 weeks. This does not book a call, and it
+        does not start the protocol.
       </p>
       {done ? (
         <p className="paper-success" role="status">
-          Application received. We will reply to the work email you entered.
-          Nothing has been booked.
+          Application sent to info@activex.fit. We will reply to the work email
+          you entered. Nothing has been booked.
         </p>
       ) : (
         <form className="apply-form" onSubmit={onSubmit}>
@@ -130,8 +141,8 @@ export function PilotApplyPage() {
           <label className="consent-row">
             <input type="checkbox" name="consent" value="yes" required />
             <span>
-              I confirm I am applying for my organisation and that activeX may
-              contact me about this pilot. Clinical decisions remain with the
+              I confirm I am enquiring for my organisation and that activeX may
+              contact me about this protocol. Clinical decisions remain with the
               responsible clinician.
             </span>
           </label>

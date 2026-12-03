@@ -28,27 +28,23 @@ export const segments: Record<SegmentId, SegmentCopy> = {
       },
       {
         title: "Consent is part of the procedure",
-        text: "Only relevant information moves, and only with consent. What is shared, in which direction, and how a person withdraws is on the data and consent page. [VERIFY] Storage location and transfer rules.",
+        text: "Only relevant information moves, and only with consent. Health related data is stored on the activeX server, with security protocols in place. For the general public, the privacy policy applies.",
       },
       {
         title: "Someone qualified delivers it",
-        text: "[VERIFY] Whether delivery is Ana and Hooms, a vetted network, or the clinic's own staff trained on the system.",
+        text: "Ana, Hooms, or an activeX coach delivers the protocol.",
       },
     ],
     engagementTitle: "What a conversation covers",
     engagement: [
       "Which people the clinic wants exercise delivery for.",
       "Which precautions must travel with the programme.",
-      "What a pilot would measure, once length and cohort size are set. [VERIFY]",
+      "The clinic chooses 8, 12, or 16 weeks. There is no limit on who can be included for now.",
     ],
     faq: [
       {
         q: "Does activeX make clinical decisions?",
         a: "No. Clinical decisions remain with the clinician. activeX delivers individualised exercise within precautions the clinician has set.",
-      },
-      {
-        q: "What does it cost?",
-        a: "[VERIFY] The commercial model for clinics is not set.",
       },
       {
         q: "Can we see who is qualified to deliver?",
@@ -62,7 +58,7 @@ export const segments: Record<SegmentId, SegmentCopy> = {
     eyebrow: "Hospitals and medical groups",
     title: "Discharge is where the structured work stops.",
     lede: "People leave a cardiac, metabolic, or movement service and the gains fade. activeX is a continuity pathway with qualified supervision and reportable adherence.",
-    cta: { label: "Apply to the pilot", to: "/pilot/apply" },
+    cta: { label: "Start the protocol", to: "/protocol/apply" },
     proofs: [
       {
         title: "A handover, not a leaflet",
@@ -74,12 +70,12 @@ export const segments: Record<SegmentId, SegmentCopy> = {
       },
       {
         title: "Measures you can ask for",
-        text: "Adherence, session completion, load progression, drop off timing, and the escalation log. No outcome figures until a pilot has produced them.",
+        text: "Adherence, session completion, load progression, drop off timing, and the escalation log. No outcome figures are published.",
       },
     ],
-    engagementTitle: "What a pilot asks of a service",
+    engagementTitle: "What the protocol asks of a service",
     engagement: [
-      "[VERIFY] Length, cohort size, and which population the first pilot will accept.",
+      "The clinic chooses 8, 12, or 16 weeks. There is no limit on who can be included for now.",
       "A named clinician who remains responsible for clinical decisions.",
       "Consent from each person before any information moves.",
     ],
@@ -89,8 +85,8 @@ export const segments: Record<SegmentId, SegmentCopy> = {
         a: "No. activeX does not diagnose, treat, prescribe, rehabilitate, or interpret medical information. It delivers exercise inside precautions the service has already set.",
       },
       {
-        q: "Who is the pilot for?",
-        a: "[VERIFY] Population and cohort size are not set. The application asks which group you have in mind.",
+        q: "Who is the protocol for?",
+        a: "There is no limit on who can be included for now. The clinic chooses the people, and chooses 8, 12, or 16 weeks.",
       },
       {
         q: "What gets reported?",
@@ -108,7 +104,7 @@ export const segments: Record<SegmentId, SegmentCopy> = {
     proofs: [
       {
         title: "Delivery at a distance",
-        text: "The programme runs in the activeX app after the person has left. Sessions, cues, and completion are recorded.",
+        text: "After the person is home, Ana, Hooms, or an activeX coach delivers the protocol and records sessions and completion. The public app does not include this protocol.",
       },
       {
         title: "Language and follow up",
@@ -123,7 +119,6 @@ export const segments: Record<SegmentId, SegmentCopy> = {
     engagement: [
       "The precautions the responsible clinician has set before the person travels home.",
       "A remote programme with a clear end point and a reporting rhythm.",
-      "[VERIFY] Commercial model for operators.",
     ],
     faq: [
       {
@@ -133,10 +128,6 @@ export const segments: Record<SegmentId, SegmentCopy> = {
       {
         q: "Can this be branded to our package?",
         a: "[VERIFY] Branding rules for an operator are not set.",
-      },
-      {
-        q: "What does it cost?",
-        a: "[VERIFY] No operator price is published until the commercial model is set.",
       },
     ],
   },

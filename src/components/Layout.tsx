@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getChallengeFromPath } from "../lib/challenges";
-import { C, PAGE_PATHS, RADIUS, SHADOW, isPrivateCoachingPath, showConsumerPromo, type PageKey } from "../lib/tokens";
+import { C, PAGE_PATHS, RADIUS, SHADOW, isPrivateCoachingPath, type PageKey } from "../lib/tokens";
 import { CTA } from "./ui";
 
 const FOR_LINKS = [
@@ -13,13 +13,40 @@ const FOR_LINKS = [
 const PRIMARY_LINKS = [
   { to: PAGE_PATHS.framework, l: "Framework" },
   { to: PAGE_PATHS.theGap, l: "The Gap" },
-  { to: PAGE_PATHS.pilot, l: "Pilot" },
+  { to: PAGE_PATHS.pilot, l: "Protocol" },
 ];
 
 const ABOUT_LINKS = [
   { to: PAGE_PATHS.about, l: "About Ana" },
   { to: PAGE_PATHS.hooms, l: "About Hooms" },
 ];
+
+const INDIVIDUAL_LINKS = [
+  { to: PAGE_PATHS.programs, l: "Programs" },
+  { to: PAGE_PATHS.pricing, l: "Pricing" },
+  { to: PAGE_PATHS.coaching, l: "Coaching" },
+  { to: PAGE_PATHS.results, l: "Results" },
+  { to: PAGE_PATHS.shop, l: "Shop" },
+  { to: PAGE_PATHS.blog, l: "Blog" },
+];
+
+function isIndividualPath(pathname: string) {
+  return (
+    pathname === PAGE_PATHS.app ||
+    pathname.startsWith(`${PAGE_PATHS.app}/`) ||
+    pathname === PAGE_PATHS.coaching ||
+    pathname === PAGE_PATHS.shop ||
+    pathname === PAGE_PATHS.blog ||
+    pathname.startsWith(`${PAGE_PATHS.blog}/`)
+  );
+}
+
+function individualLinkActive(pathname: string, to: string) {
+  if (to === PAGE_PATHS.blog) {
+    return pathname === to || pathname.startsWith(`${to}/`);
+  }
+  return pathname === to;
+}
 
 function linkIsActive(pathname: string, to: string) {
   if (to === PAGE_PATHS.pilot) {
@@ -65,7 +92,7 @@ function NavMenu({
         aria-haspopup="menu"
       >
         {label}
-        <span style={{ fontSize: 10, opacity: 0.8 }}>▾</span>
+        <span style={{ fontSize: 14, lineHeight: 1, opacity: 0.8 }}>▾</span>
       </button>
       {open && (
         <div
@@ -206,10 +233,8 @@ export function Nav() {
   const aboutActive = ABOUT_LINKS.some((item) =>
     linkIsActive(location.pathname, item.to),
   );
-  const isPartnerFunnel =
-    location.pathname === "/founding-50" ||
-    location.pathname === PAGE_PATHS.coaches;
   const isHoomanLanding = location.pathname === PAGE_PATHS.hooman;
+  const onIndividual = isIndividualPath(location.pathname);
   const isPrivateLanding = isPrivateCoachingPath(location.pathname);
   const challenge = getChallengeFromPath(location.pathname);
   const isChallengeLanding = Boolean(challenge);
@@ -257,27 +282,6 @@ export function Nav() {
 
   return (
     <>
-      {showConsumerPromo(location.pathname) &&
-        !isPartnerFunnel &&
-        !isDarkCampaign &&
-        !isHoomanLanding && (
-        <Link
-          to={PAGE_PATHS.pricing}
-          className="promo-banner"
-          style={{
-            background: C.purple,
-            padding: "10px 24px",
-            textAlign: "center",
-            fontSize: 13,
-            fontWeight: 500,
-            color: "#fff",
-            display: "block",
-            textDecoration: "none",
-          }}
-        >
-          Your first 2 weeks are on us <span style={{ marginLeft: 6 }}>→</span>
-        </Link>
-      )}
       <nav
         className={
           isPrivateLanding
@@ -360,42 +364,62 @@ export function Nav() {
             display: isDarkCampaign || isHoomanLanding ? "none" : undefined,
           }}
         >
-          <NavMenu
-            id="for"
-            label="For"
-            active={forActive}
-            open={openMenu === "for"}
-            onToggle={() => setOpenMenu((m) => (m === "for" ? null : "for"))}
-            items={FOR_LINKS}
-            pathname={location.pathname}
-            linkStyle={linkStyle}
-          />
-          {PRIMARY_LINKS.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              style={linkStyle(linkIsActive(location.pathname, item.to))}
-            >
-              {item.l}
-            </Link>
-          ))}
-          <NavMenu
-            id="about"
-            label="About"
-            active={aboutActive}
-            open={openMenu === "about"}
-            onToggle={() =>
-              setOpenMenu((m) => (m === "about" ? null : "about"))
-            }
-            items={ABOUT_LINKS}
-            pathname={location.pathname}
-            linkStyle={linkStyle}
-          />
-          <Link to={PAGE_PATHS.app} className="nav-app-link">
-            activeX app
+          {onIndividual ? (
+            INDIVIDUAL_LINKS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                style={linkStyle(individualLinkActive(location.pathname, item.to))}
+              >
+                {item.l}
+              </Link>
+            ))
+          ) : (
+            <>
+              <NavMenu
+                id="for"
+                label="For"
+                active={forActive}
+                open={openMenu === "for"}
+                onToggle={() => setOpenMenu((m) => (m === "for" ? null : "for"))}
+                items={FOR_LINKS}
+                pathname={location.pathname}
+                linkStyle={linkStyle}
+              />
+              {PRIMARY_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  style={linkStyle(linkIsActive(location.pathname, item.to))}
+                >
+                  {item.l}
+                </Link>
+              ))}
+              <NavMenu
+                id="about"
+                label="About"
+                active={aboutActive}
+                open={openMenu === "about"}
+                onToggle={() =>
+                  setOpenMenu((m) => (m === "about" ? null : "about"))
+                }
+                items={ABOUT_LINKS}
+                pathname={location.pathname}
+                linkStyle={linkStyle}
+              />
+            </>
+          )}
+          <Link
+            to={onIndividual ? PAGE_PATHS.home : PAGE_PATHS.app}
+            className="nav-app-link"
+          >
+            {onIndividual ? "For clinics" : "For individuals"}
           </Link>
-          <CTA to={PAGE_PATHS.book} style={{ padding: "9px 22px", fontSize: 13 }}>
-            Book a call
+          <CTA
+            to={onIndividual ? PAGE_PATHS.pricing : PAGE_PATHS.book}
+            style={{ padding: "9px 22px", fontSize: 13 }}
+          >
+            {onIndividual ? "Start training" : "Book a call"}
           </CTA>
         </div>
 
@@ -471,52 +495,81 @@ export function Nav() {
             gap: 16,
           }}
         >
-          <MobileMenu
-            label="For"
-            active={forActive}
-            open={openMenu === "for"}
-            onToggle={() => setOpenMenu((m) => (m === "for" ? null : "for"))}
-            items={FOR_LINKS}
-            pathname={location.pathname}
-          />
-          {PRIMARY_LINKS.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              style={{
-                color: linkIsActive(location.pathname, item.to)
-                  ? C.purple
-                  : C.navy,
-                textDecoration: "none",
-                fontSize: 16,
-                fontWeight: linkIsActive(location.pathname, item.to) ? 700 : 500,
-                padding: "12px 0",
-                minHeight: 44,
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              {item.l}
-            </Link>
-          ))}
-          <MobileMenu
-            label="About"
-            active={aboutActive}
-            open={openMenu === "about"}
-            onToggle={() =>
-              setOpenMenu((m) => (m === "about" ? null : "about"))
-            }
-            items={ABOUT_LINKS}
-            pathname={location.pathname}
-          />
-          <Link to={PAGE_PATHS.app} className="nav-app-link nav-app-link-mobile">
-            activeX app
+          {onIndividual ? (
+            INDIVIDUAL_LINKS.map((item) => {
+              const active = individualLinkActive(location.pathname, item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  style={{
+                    color: active ? C.purple : C.navy,
+                    textDecoration: "none",
+                    fontSize: 16,
+                    fontWeight: active ? 700 : 500,
+                    padding: "12px 0",
+                    minHeight: 44,
+                    display: "flex",
+                    alignItems: "center",
+                  }}
+                >
+                  {item.l}
+                </Link>
+              );
+            })
+          ) : (
+            <>
+              <MobileMenu
+                label="For"
+                active={forActive}
+                open={openMenu === "for"}
+                onToggle={() => setOpenMenu((m) => (m === "for" ? null : "for"))}
+                items={FOR_LINKS}
+                pathname={location.pathname}
+              />
+              {PRIMARY_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  style={{
+                    color: linkIsActive(location.pathname, item.to)
+                      ? C.purple
+                      : C.navy,
+                    textDecoration: "none",
+                    fontSize: 16,
+                    fontWeight: linkIsActive(location.pathname, item.to) ? 700 : 500,
+                    padding: "12px 0",
+                    minHeight: 44,
+                    display: "flex",
+                    alignItems: "center",
+                  }}
+                >
+                  {item.l}
+                </Link>
+              ))}
+              <MobileMenu
+                label="About"
+                active={aboutActive}
+                open={openMenu === "about"}
+                onToggle={() =>
+                  setOpenMenu((m) => (m === "about" ? null : "about"))
+                }
+                items={ABOUT_LINKS}
+                pathname={location.pathname}
+              />
+            </>
+          )}
+          <Link
+            to={onIndividual ? PAGE_PATHS.home : PAGE_PATHS.app}
+            className="nav-app-link nav-app-link-mobile"
+          >
+            {onIndividual ? "For clinics" : "For individuals"}
           </Link>
           <CTA
-            to={PAGE_PATHS.book}
+            to={onIndividual ? PAGE_PATHS.pricing : PAGE_PATHS.book}
             style={{ justifyContent: "center", width: "100%" }}
           >
-            Book a call
+            {onIndividual ? "Start training" : "Book a call"}
           </CTA>
         </div>
       )}
@@ -591,9 +644,9 @@ export function Footer() {
         ["Results", "results"],
         ["Contact", "contact"],
         ["The Gap", "theGap"],
-        ["Pilot", "pilot"],
+        ["Protocol", "pilot"],
         ["For professionals", "forProfessionals"],
-        ["activeX app", "app"],
+        ["For individuals", "app"],
       ],
     },
     {
