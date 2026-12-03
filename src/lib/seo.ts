@@ -22,24 +22,30 @@ export type PageSeo = {
 export const PAGE_SEO: Record<string, PageSeo> = {
   "/": {
     path: "/",
+    title: "activeX | The Consultation Ends. The Training Never Starts.",
+    description:
+      "activeX carries individualised exercise from a consultation into tracked delivery, and reports adherence back. Clinical decisions stay with the clinician.",
+  },
+  "/app": {
+    path: "/app",
     title: "activeX | Train Like You Understand Your Body",
     description:
-      "Structured programs, exercise education, and workout tracking in one system. From $19/mo billed annually. Built on the IQ Framework by Ana Coppola.",
+      "The activeX app is for individuals: training programs and nutrition logging. The longevity protocol is not included. From $19/mo billed annually.",
   },
-  "/iq-framework": {
-    path: "/iq-framework",
+  "/app/iq-framework": {
+    path: "/app/iq-framework",
     title: "IQ Framework | Mobility, Movement & Mindset | activeX",
     description:
       "Learn the activeX IQ Framework: Mobility IQ, Movement IQ, and Mindset IQ. One decision-making system behind every program, workout, and tool on the platform.",
   },
-  "/programs": {
-    path: "/programs",
+  "/app/programs": {
+    path: "/app/programs",
     title: "Fitness Programs & Custom Builder | activeX",
     description:
       "Choose from 40+ structured programs or build your own with the Custom Program Builder. Beginner to advanced, home and gym, all included in activeX membership.",
   },
-  "/pricing": {
-    path: "/pricing",
+  "/app/pricing": {
+    path: "/app/pricing",
     title: "Membership Pricing | Full Access, One Price | activeX",
     description:
       "No tiers, no locked features. Every program, tool, and exercise included. Choose monthly or annual, or go further with coaching, custom plans, and video consults.",
@@ -69,17 +75,17 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       "Practical writing on the IQ Framework, programming, and how to train with more intention. Guides from Ana Coppola and the activeX team.",
   },
-  "/about": {
-    path: "/about",
-    title: "About Ana Coppola | Co-founder of activeX",
+  "/about/ana": {
+    path: "/about/ana",
+    title: "Ana Coppola | Practitioner and Author of the Proposal | activeX",
     description:
-      "Meet Ana Coppola, co-founder of activeX and creator of the IQ Framework. 18 years coaching, from everyday clients to public figures. Learn why she built activeX.",
+      "Ana Coppola, nearly twenty years in practice, and author of The Gap Between Fitness and Medical Professionals. She delivers exercise within a clinician's precautions.",
   },
   "/about/hooms": {
     path: "/about/hooms",
-    title: "About Hooms | Co-founder of activeX",
+    title: "Hooms | Male Strength and Body Composition | activeX",
     description:
-      "Meet Hooms, co-founder of activeX. Competitive bodybuilder with 20+ years of training experience and hypertrophy specialist. Learn his story.",
+      "Hooms coaches male body composition and strength, including men over 40. Co-founder of activeX, working inside stated precautions.",
   },
   "/hooman": {
     path: "/hooman",
@@ -88,17 +94,17 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       "One on one coaching for men who run businesses and are done guessing. Three to four sessions a week, built around the calendar you already have. Book a call.",
     ogImage: `${SITE_URL}/images/hooms-stage.jpg`,
   },
-  "/results": {
-    path: "/results",
+  "/app/results": {
+    path: "/app/results",
     title: "Client Transformations | Real Results | activeX",
     description:
       "See client transformations from activeX coaching. Real physiques built with structure — Hannah, Eric, Miryana, Charlie, and more. Results vary.",
   },
   "/contact": {
     path: "/contact",
-    title: "Contact activeX | Support & Partnerships",
+    title: "Contact activeX | Clinical Enquiries and Member Support",
     description:
-      "Questions about membership, coaching, or partnerships? Contact the activeX team in Dubai. Email info@activex.fit or send a message through our contact form.",
+      "Clinical organisations can enquire about exercise delivery. Members can reach support for the app, membership, and coaching. Dubai, info@activex.fit.",
   },
   "/privacy": {
     path: "/privacy",
@@ -167,6 +173,67 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       "8 week Xmas Shred with Hooms. Custom program, diet, and movement targets written from your onboarding. Only 5 places. $500 prize. Book a call to join.",
     ogImage: `${SITE_URL}/images/hooms-xmas-shred.jpg`,
     robots: "noindex, nofollow",
+  },
+  "/for-clinics": {
+    path: "/for-clinics",
+    title: "For Longevity Clinics | activeX",
+    description:
+      "A delivery and adherence layer for the exercise half of a longevity protocol, with the clinic's precautions carried into the programming.",
+  },
+  "/for-hospitals": {
+    path: "/for-hospitals",
+    title: "For Hospitals and Medical Groups | activeX",
+    description:
+      "A continuity pathway after discharge, with qualified supervision and reportable adherence for the people who leave a service.",
+  },
+  "/for-medical-tourism": {
+    path: "/for-medical-tourism",
+    title: "For Medical Tourism Operators | activeX",
+    description:
+      "An ongoing remote exercise programme attached to a medical tourism package, delivered after the person flies home.",
+  },
+  "/framework": {
+    path: "/framework",
+    title: "The Collaborative Framework | activeX",
+    description:
+      "Scope, referral, consent, and evaluation. How activeX carries exercise delivery between a clinician and a qualified practitioner.",
+  },
+  "/the-gap": {
+    path: "/the-gap",
+    title: "The Gap Between Fitness and Medical Professionals | activeX",
+    description:
+      "Ana Coppola's proposal on the missing procedure between clinical consultations and the gym floor. Enter an email address and the paper is sent from info@activex.fit.",
+  },
+  "/protocol": {
+    path: "/protocol",
+    title: "The activeX Protocol | 8, 12, or 16 Weeks",
+    description:
+      "A clinic chooses an 8, 12, or 16 week protocol. Ana, Hooms, or an activeX coach delivers it, and adherence is reported back.",
+  },
+  "/protocol/apply": {
+    path: "/protocol/apply",
+    title: "Start the activeX Protocol",
+    description:
+      "Tell activeX about your organisation and the people you want the protocol for. The clinic chooses 8, 12, or 16 weeks.",
+    robots: "noindex, nofollow",
+  },
+  "/book": {
+    path: "/book",
+    title: "Book a 30 Minute Call | activeX",
+    description:
+      "Book a 30 minute call to talk through how activeX would carry exercise delivery for your organisation.",
+  },
+  "/for-professionals": {
+    path: "/for-professionals",
+    title: "For Fitness Professionals | activeX",
+    description:
+      "Qualified trainers and allied health professionals who want to work inside the activeX framework can register their interest.",
+  },
+  "/data-and-consent": {
+    path: "/data-and-consent",
+    title: "Data and Consent | activeX",
+    description:
+      "What information moves between a partner organisation and activeX, on what basis, and how a person withdraws consent.",
   },
   "/founding-50": {
     path: "/founding-50",

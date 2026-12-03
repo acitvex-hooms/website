@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useParallax } from "../hooks/useParallax";
 import { MEMBERSHIP_CTAS } from "../lib/membershipCtas";
@@ -5,7 +6,30 @@ import { revealItem, staggerContainer, tweenReveal } from "../lib/motion";
 import { PAGE_PATHS } from "../lib/tokens";
 import { CTA, Phone, Pill } from "./ui";
 
-export function Hero() {
+export type HeroCopy = {
+  kicker: string;
+  title: ReactNode;
+  lede: string;
+  primary: { label: string; to: string };
+  secondary: { label: string; to: string };
+  /** Consumer hero keeps the App Store badge. Clinical hero does not. */
+  showStore?: boolean;
+};
+
+const CONSUMER_HERO: HeroCopy = {
+  kicker: "For individuals",
+  title: (
+    <>
+      Train like you <span className="hero-accent">understand</span> your body.
+    </>
+  ),
+  lede: "Training programs and nutrition logging for regular people. The longevity protocol is not part of this app. From $19/mo billed annually.",
+  primary: { label: MEMBERSHIP_CTAS.hero, to: PAGE_PATHS.pricing },
+  secondary: { label: "How It Works", to: PAGE_PATHS.iq },
+  showStore: true,
+};
+
+export function Hero({ copy = CONSUMER_HERO }: { copy?: HeroCopy }) {
   const parallaxY = useParallax(0.45);
   const reduce = useReducedMotion();
   const item = revealItem(reduce);
@@ -37,26 +61,21 @@ export function Hero() {
           animate="show"
         >
           <motion.div variants={item}>
-            <Pill variant="light">activeX</Pill>
+            <Pill variant="light">{copy.kicker}</Pill>
           </motion.div>
-          <motion.h1 variants={item}>
-            Train like you{" "}
-            <span className="hero-accent">understand</span> your body.
-          </motion.h1>
-          <motion.p variants={item}>
-            Structured programs, exercise education, and tracking — one
-            intelligent system. From $19/mo billed annually.
-          </motion.p>
+          <motion.h1 variants={item}>{copy.title}</motion.h1>
+          <motion.p variants={item}>{copy.lede}</motion.p>
           <motion.div className="cta-row hero-ctas" variants={item}>
-            <CTA to={PAGE_PATHS.pricing}>{MEMBERSHIP_CTAS.hero}</CTA>
+            <CTA to={copy.primary.to}>{copy.primary.label}</CTA>
             <CTA
               variant="secondary"
-              to={PAGE_PATHS.iq}
+              to={copy.secondary.to}
               style={{ color: "#fff", borderColor: "rgba(255,255,255,0.3)" }}
             >
-              How It Works
+              {copy.secondary.label}
             </CTA>
           </motion.div>
+          {copy.showStore && (
           <motion.div className="hero-store-row" variants={item}>
             <a
               href="https://apps.apple.com/ae/app/activex-fitness/id6766033150"
@@ -71,6 +90,7 @@ export function Hero() {
             </a>
             <span className="hero-trial">Your first 2 weeks are on us</span>
           </motion.div>
+          )}
         </motion.div>
         <motion.div
           className="hero-phone"
